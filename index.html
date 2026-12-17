@@ -2605,7 +2605,7 @@ body.large-font .talent-who b{font-size:15px}
   <div class="qsearch-wrap" id="qsearch-wrap">
     <div class="qsearch-row">
       <span class="qsearch-ico" aria-hidden="true">🔍</span>
-      <input type="text" id="global-search" class="qsearch-input" placeholder="학생·교사·연락처·직책 빠른 검색" autocomplete="off" aria-label="통합 검색" oninput="onGlobalSearchInput()" onfocus="onGlobalSearchFocus()" onkeydown="onGlobalSearchKey(event)" />
+      <input type="text" id="global-search" class="qsearch-input" placeholder="학생·교사·연락처·반 빠른 검색" autocomplete="off" aria-label="통합 검색" oninput="onGlobalSearchInput()" onfocus="onGlobalSearchFocus()" onkeydown="onGlobalSearchKey(event)" />
       <button type="button" id="global-search-clear" class="qsearch-clear hidden" onclick="clearGlobalSearch()" aria-label="검색 지우기" title="검색 지우기">✕</button>
     </div>
     <div id="global-search-panel" class="qsearch-panel hidden" aria-label="검색 결과"></div>
@@ -11679,7 +11679,7 @@ function refreshAfterClassChange() {
 }
 
 /* --------------------------- 🔍 통합 검색 --------------------------- */
-/* 이름·번호·직책·반·메모를 한 칸에서 동시에 찾는다. 글자를 칠 때마다 바로 결과가 바뀌다. */
+/* 이름·번호·반·메모를 한 칸에서 동시에 찾는다. 글자를 칠 때마다 바로 결과가 바뀌다. */
 const GLOBAL_SEARCH_MAX = 6;
 
 function searchDigits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
@@ -11893,7 +11893,7 @@ function renderGlobalSearchPanel() {
   }
   const res = globalSearchMatches(q);
   const html = globalSearchPanelHtml(res);
-  panel.innerHTML = html || '<div class="qempty">‘' + escapeHtml(q) + '’에 맞는 결과가 없습니다.<br>이름·번호 뒷자리·직책·반 이름으로 다시 찾아보세요.</div>';
+  panel.innerHTML = html || '<div class="qempty">‘' + escapeHtml(q) + '’에 맞는 결과가 없습니다.<br>이름·번호 뒷자리·반 이름으로 다시 찾아보세요.</div>';
   panel.classList.remove('hidden');
 }
 
