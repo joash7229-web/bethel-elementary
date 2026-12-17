@@ -221,6 +221,9 @@ body.simple-mode .tab-sms{display:none!important}
 .b-warn{background:var(--t-amber);color:var(--amber);border-color:rgba(163,119,28,.3);font-size:10.5px;padding:2px 7px;border-radius:8px}
 .b-ink{background:var(--t-violet);color:var(--violet)}
 .b-teacher{background:var(--brass-bg);color:var(--brass);border-color:rgba(163,120,46,.25);border-radius:99px;padding:2px 9px}
+.b-prayer{background:var(--t-violet);color:var(--violet);border-color:rgba(91,74,134,.2);font-size:10.5px;padding:2px 7px;border-radius:8px}
+/* 🌱 전도 배지 — 이 학생이 전도한 대상자 이름 */
+.b-evang{background:var(--t-green);color:var(--green);border-color:rgba(44,115,85,.22);font-size:10.5px;padding:2px 7px;border-radius:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .b-sex-f{background:var(--t-red);color:var(--red);border-color:rgba(177,58,48,.18);border-radius:99px;padding:1px 7px}
 .b-sex-m{background:var(--t-sky);color:var(--sky);border-color:rgba(42,100,130,.18);border-radius:99px;padding:1px 7px}
 .b-count{background:var(--surface-3);color:var(--muted);border-radius:99px;padding:1px 7px}
@@ -3413,6 +3416,11 @@ body.large-font .talent-who b{font-size:15px}
             <textarea id="vis-prayer" class="textarea" rows="2" placeholder="예: 시험 기간 건강, 가족 구원, 진로 결정"></textarea>
           </div>
 
+          <label class="switch-row" for="vis-prayer-need">
+            <span>🙏 기도 필요 <span class="label-note">[기도제목 있음]에 함께 모입니다</span></span>
+            <input type="checkbox" id="vis-prayer-need" class="check" onchange="toggleVisPrayerNeed(this.checked)" />
+          </label>
+
           <label class="switch-row" for="vis-followup">
             <span>후속 조치 · 재연락 필요</span>
             <input type="checkbox" id="vis-followup" class="check" />
@@ -4182,7 +4190,7 @@ body.large-font .talent-who b{font-size:15px}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">처음 상태(빈 명단)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-18 07:45</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-18 08:55</p>
       </div>
 
     </div>
@@ -4389,6 +4397,10 @@ body.large-font .talent-who b{font-size:15px}
         <label class="label" for="qv-prayer">기도제목 <span class="label-note">비워 두어도 됩니다</span></label>
         <input type="text" id="qv-prayer" class="input" placeholder="예: 건강, 공부, 가족" />
       </div>
+      <label class="switch-row" for="qv-prayer-need">
+        <span>🙏 기도 필요</span>
+        <input type="checkbox" id="qv-prayer-need" class="check" onchange="toggleQuickVisPrayerNeed(this.checked)" />
+      </label>
       <label class="switch-row" for="qv-followup">
         <span>다음에 또 연락하기</span>
         <input type="checkbox" id="qv-followup" class="check" />
@@ -4520,6 +4532,7 @@ body.large-font .talent-who b{font-size:15px}
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
             <span id="modal-stu-badge" class="badge" style="background:rgba(255,255,255,.14);color:var(--head-fg)">4학년 · 1반</span>
             <h3 id="modal-stu-title">학생 개인신상</h3>
+            <span id="modal-stu-evang" class="badge b-evang hidden"></span>
           </div>
         </div>
       </div>
@@ -4551,6 +4564,17 @@ body.large-font .talent-who b{font-size:15px}
             <div class="st-row st-row-act" id="modal-quick-extra"></div>
           </div>
           <div id="modal-attendance-history" class="att-hist"></div>
+        </section>
+
+        <section class="mh-card">
+          <div class="mh-head">
+            <h4>🙏 기도 필요</h4>
+            <span class="mh-sub">[기도제목 있음]에 함께 모입니다</span>
+          </div>
+          <label class="switch-row" for="modal-prayer-need" style="border:0;background:none;padding:0">
+            <span>이 학생을 🙏 기도 필요로 표시</span>
+            <input type="checkbox" id="modal-prayer-need" class="check" onchange="toggleDetailPrayerNeed(this.checked)" />
+          </label>
         </section>
 
         <section class="mh-card" id="modal-visitation-section">
@@ -8331,12 +8355,11 @@ function attendanceRowHtml(stu, idx, dayRecords, dateStr) {
     const nfWeeks = nf ? getNewFamilyWeekCount(stu.id) : 0;
     const nfDone = nf && nfWeeks >= NEW_FAMILY_WEEKS;
 
-    return '<div class="att-row ' + rowClassOf(st) + '">' +
+    return '<div class="att-row ' + rowClassOf(st) + '" data-student-id="' + escapeHtml(stu.id) + '">' +
       '<div class="att-no">' + (idx) + '</div>' +
       '<div class="att-cls">' +
         '<span class="badge ' + gradeBadge(stu.grade) + '">' + stu.grade + '</span>' +
         (classShortLabel(cls) !== stu.grade ? '<b>' + escapeHtml(classShortLabel(cls)) + '</b>' : '') +
-        '<span class="badge ' + levelBadge(stu.level) + '">' + escapeHtml(levelLabel(stu.level)) + '</span>' +
         (cls.teacher ? '<span class="att-teacher">' + escapeHtml(cls.teacher) + '</span>' : '') +
       '</div>' +
       '<div class="att-name">' +
@@ -8348,6 +8371,7 @@ function attendanceRowHtml(stu, idx, dayRecords, dateStr) {
         '<span class="att-sub">출석 인정 <b class="t-green">' + attendedCountOf(sun) + '</b> · 결석 <b class="t-red">' + sun.absent + '</b> · 심방 <b>' + visCount + '</b></span>' +
         offeringBadgeHtml(stu.id, day) +
         talentBadgeHtml(stu.id) +
+        evangelismBadgeHtml(stu.id) +
         newFamilyBadgeHtml(stu) +
         absenceBadgeHtml(studentAbsenceStreak(stu.id)) +
         birthdayBadgeHtml(stu.birth) +
@@ -8366,7 +8390,6 @@ function attendanceRowHtml(stu, idx, dayRecords, dateStr) {
       '<div class="att-memo"><input type="text" class="input input-sm" value="' + escapeHtml(rec.note || '') +
         '" onchange="setStudentAttendanceNote(\'' + stu.id + '\', this.value)" placeholder="사유 메모" /></div>' +
       '<div class="att-actions">' +
-        '<button type="button" class="btn btn-sm btn-kakao att-quick-vis" onclick="openQuickVis(\'' + stu.id + '\')" title="심방 한 줄 바로 남기기">➕ 심방</button>' +
         studentMoveBtnHtml(stu) +
         '<button type="button" class="btn btn-sm btn-soft" onclick="openStudentDetailModal(\'' + stu.id + '\',\'profile\')">수정</button>' +
         '<button type="button" class="btn btn-sm ' + (st === '결석' ? 'btn-soft-red' : 'btn-soft-brass') +
@@ -8932,11 +8955,10 @@ function studentCardHtml(stu) {
   const cls = getClassInfo(stu.grade, stu.team);
   const visCount = appState.visitations.filter(function (v) { return v.studentId === stu.id; }).length;
   const absenceWeeks = studentAbsenceStreak(stu.id);
-  return '<div class="stu-card">' +
+  return '<div class="stu-card" data-student-id="' + escapeHtml(stu.id) + '">' +
     '<div class="stu-top">' +
       '<span class="badge ' + gradeBadge(stu.grade) + '">' + stu.grade + '</span>' +
       (classShortLabel(cls) !== stu.grade ? '<b style="font-size:12px;color:var(--strong)">' + escapeHtml(classShortLabel(cls)) + '</b>' : '') +
-      '<span class="badge ' + levelBadge(stu.level) + '">' + escapeHtml(levelLabel(stu.level)) + '</span>' +
       '<span class="badge ' + (stu.gender === '여' ? 'b-sex-f' : 'b-sex-m') + ' ml">' + stu.gender + '</span>' +
       (String(stu.memo || '').trim() ? '<span class="badge b-warn" title="특이사항 있음">⚠️</span>' : '') +
     '</div>' +
@@ -8947,8 +8969,8 @@ function studentCardHtml(stu) {
       '</div>' +
       '<span>' + (cls.teacher ? '담당 ' + escapeHtml(cls.teacher) : '') + '</span>' +
     '</div>' +
-    (isNewFamilyStudent(stu) || birthdayBadgeHtml(stu.birth) || absenceWeeks >= ABSENCE_ALERT_WEEKS
-      ? '<div class="stu-flags">' + absenceBadgeHtml(absenceWeeks) + newFamilyBadgeHtml(stu) + birthdayBadgeHtml(stu.birth) + '</div>'
+    (isNewFamilyStudent(stu) || birthdayBadgeHtml(stu.birth) || absenceWeeks >= ABSENCE_ALERT_WEEKS || !!evangelismBadgeText(stu.id)
+      ? '<div class="stu-flags">' + absenceBadgeHtml(absenceWeeks) + newFamilyBadgeHtml(stu) + birthdayBadgeHtml(stu.birth) + evangelismBadgeHtml(stu.id) + '</div>'
       : '') +
     '<div class="stu-meta">' +
       studentContactLineHtml('본인', stu.phone, stu.id, 'student') +
@@ -9300,6 +9322,7 @@ function visPhoneDigits(stu) {
 function onVisStudentPicked() {
   autoFillTeacherForSelectedStudent();
   renderVisContactStrip();
+  syncPrayerNeedChecks();
 }
 
 function renderVisContactStrip() {
@@ -9346,6 +9369,7 @@ function renderVisitationView() {
   renderVisitationSummary();
   populateVisitationStudentSelect();
   try { renderVisContactStrip(); } catch (e) { /* 무시 */ }
+  try { syncPrayerNeedChecks(); } catch (e) { /* 무시 */ }
 
   const dateInput = document.getElementById('attendance-date');
   const dateStr = (dateInput && dateInput.value) || getTodayString();
@@ -12250,6 +12274,35 @@ function offeringBadgeHtml(studentId, dateStr) {
   return '<span class="off-badge giving" title="' + escapeHtml(date + ' 헌금: ' + (types.join(' · ') || '헌금')) + '">💛 헌금</span>';
 }
 
+/* 🌱 전도 배지 — 이 학생이 전도한 대상자 이름 (여러 명이면 '김철수 외 1명 전도').
+   전도 기록이 없는 학생에게는 아무것도 붙이지 않는다. */
+function evangelismTargetsOf(studentId) {
+  const out = [];
+  evangelismAll()
+    .filter(function (e) { return String(e.studentId || '') === String(studentId); })
+    .sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+    })
+    .forEach(function (e) {
+      const n = String(e.name || '').trim();
+      if (n && out.indexOf(n) === -1) out.push(n);
+    });
+  return out;
+}
+
+function evangelismBadgeText(studentId) {
+  const names = evangelismTargetsOf(studentId);
+  if (!names.length) return '';
+  return names.length > 1 ? names[0] + ' 외 ' + (names.length - 1) + '명 전도' : names[0] + ' 전도';
+}
+
+function evangelismBadgeHtml(studentId) {
+  const text = evangelismBadgeText(studentId);
+  if (!text) return '';
+  const names = evangelismTargetsOf(studentId);
+  return '<span class="badge b-evang" title="' + escapeHtml('전도한 사람: ' + names.join(', ')) + '">🌱 ' + escapeHtml(text) + '</span>';
+}
+
 /* --------------------------- 교사 관리 (명부 · 주일 출석) --------------------------- */
 /* 역할은 한 선생님께 여러 개를 붙일 수 있다 (예: 총무 · 회계). 이 순서가 곧 우선순위다. */
 const TEACHER_ROLES = ['목사', '전도사', '부장', '총무', '서기', '회계', '찬양단', '새가족', '담임교사', '부담임', '기타'];
@@ -13648,6 +13701,8 @@ function openNewStudentModal() {
 
   const contactStripNew = document.getElementById('stu-contact-strip');
   if (contactStripNew) { contactStripNew.innerHTML = ''; contactStripNew.classList.add('hidden'); }
+  const evHeadNew = document.getElementById('modal-stu-evang');
+  if (evHeadNew) { evHeadNew.textContent = ''; evHeadNew.classList.add('hidden'); }
   renderProfileContactActions(null);
   renderModalNewcomerBox(null);
 
@@ -13691,9 +13746,17 @@ function openStudentDetailModal(studentId, initialSubtab) {
     headAv.classList.remove('hidden');
     paintStudentAvatar(headAv, stu.name, studentPhotoOf(stu), 'lg', studentPhotoZoomInfo(stu));
   }
+  const evHead = document.getElementById('modal-stu-evang');
+  if (evHead) {
+    const evText = evangelismBadgeText(stu.id);
+    evHead.textContent = evText ? '🌱 ' + evText : '';
+    evHead.title = evText ? '전도한 사람: ' + evangelismTargetsOf(stu.id).join(', ') : '';
+    evHead.classList.toggle('hidden', !evText);
+  }
   renderStudentContactStrip(stu);
   renderProfileContactActions(stu);
   renderModalNewcomerBox(stu);
+  try { syncPrayerNeedChecks(); } catch (e) { /* 무시 */ }
 
   const cls = getClassInfo(stu.grade, stu.team);
   document.getElementById('modal-stu-badge').textContent = classDisplayLabel(stu.grade, cls.name) + (cls.teacher ? ' (' + cls.teacher + ')' : '');
@@ -16423,7 +16486,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-18 07:45';
+const APP_BUILD = '2026-12-18 08:55';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -18309,7 +18372,7 @@ function shortDateLabel(dateStr) {
 /* ==========================================================================
    ① 🙏 우리 반 심방 · 기도제목 모음
    ========================================================================== */
-const CARE_NEED_DAYS = 30;      /* 이 날짜 넘게 심방이 없으면 '심방 필요' */
+const CARE_NEED_DAYS = 30;      /* 선생님 심방 — 이 날짜 넘게 심방이 없으면 '심방 필요' */
 let careFilter = 'all';         /* all | need | prayer */
 
 function visitationRecordsOf(studentId) {
@@ -18327,19 +18390,121 @@ function latestPrayerRecordOf(studentId) {
   return null;
 }
 
+/* 🙏 기도 필요 · 다음에 또 연락하기 — 마지막 심방 뒤에 출석한 주일이 있으면 후속 연락은 끝난 것으로 본다 */
+function attendedAfterDate(studentId, dateStr) {
+  const map = appState.attendance || {};
+  const from = String(dateStr || '');
+  if (!from) return false;
+  return Object.keys(map).some(function (d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d)) || String(d) <= from) return false;
+    const rec = (map[d] || {})[studentId];
+    if (!rec) return false;
+    const st = normStatus(rec.status || '');
+    return st === '출석' || st === '본당예배';
+  });
+}
+
+/* 🙏 기도 필요 — 교사가 학생에게 바로 표시하고 해제한다 */
+function setPrayerNeedFlag(kind, id, on) {
+  const list = kind === 'teacher' ? (appState.teachers || []) : (appState.students || []);
+  const person = list.filter(function (p) { return String(p.id) === String(id); })[0];
+  if (!person) return false;
+  person.prayerNeed = !!on;
+  saveState();
+  return true;
+}
+
+/* 표시를 바꾼 뒤 심방 목록·칩 숫자를 바로 다시 그린다 */
+function refreshCareAfterPrayerNeed() {
+  try { renderVisitationCare(); } catch (e) { /* 무시 */ }
+  if (currentTab === 'visitation') {
+    try { renderVisitationSummary(); } catch (e) { /* 무시 */ }
+  }
+  try { updateGlobalBadges(); } catch (e) { /* 무시 */ }
+}
+
+function toggleVisPrayerNeed(on) {
+  const stu = visSelectedStudent();
+  if (!stu) { showToast('학생을 먼저 골라 주세요.', 'warning'); return; }
+  setPrayerNeedFlag('student', stu.id, on);
+  refreshCareAfterPrayerNeed();
+  showToast(on ? stu.name + ' 학생을 🙏 기도 필요로 표시했습니다.' : stu.name + ' 학생의 🙏 기도 필요 표시를 풀었습니다.');
+}
+
+function toggleQuickVisPrayerNeed(on) {
+  const isTeacher = ((document.getElementById('qv-target-type') || {}).value === 'teacher');
+  const id = isTeacher ? ((document.getElementById('qv-teacher-id') || {}).value || '')
+    : ((document.getElementById('qv-student-id') || {}).value || '');
+  if (!id) return;
+  const person = isTeacher ? getTeacherById(id)
+    : (appState.students || []).filter(function (s) { return String(s.id) === String(id); })[0];
+  if (!person) return;
+  setPrayerNeedFlag(isTeacher ? 'teacher' : 'student', id, on);
+  refreshCareAfterPrayerNeed();
+  if (isTeacher && currentTeacherDetailId === id) renderTeacherDetailBody(person);
+  showToast(on ? teacherHonorName(person.name) + '을(를) 🙏 기도 필요로 표시했습니다.' : '🙏 기도 필요 표시를 풀었습니다.');
+}
+
+function toggleDetailPrayerNeed(on) {
+  const id = currentEditingStudentId;
+  if (!id) return;
+  const stu = (appState.students || []).filter(function (s) { return String(s.id) === String(id); })[0];
+  if (!stu) return;
+  setPrayerNeedFlag('student', id, on);
+  refreshCareAfterPrayerNeed();
+  showToast(on ? stu.name + ' 학생을 🙏 기도 필요로 표시했습니다.' : stu.name + ' 학생의 🙏 기도 필요 표시를 풀었습니다.');
+}
+
+/* 열린 창마다 지금 표시를 체크박스에 그대로 보여 준다 */
+function syncPrayerNeedChecks() {
+  const visEl = document.getElementById('vis-prayer-need');
+  if (visEl) {
+    const stu = visSelectedStudent();
+    visEl.checked = !!(stu && stu.prayerNeed);
+    visEl.disabled = !stu;
+  }
+  const qvEl = document.getElementById('qv-prayer-need');
+  if (qvEl) {
+    const isTeacher = ((document.getElementById('qv-target-type') || {}).value === 'teacher');
+    const person = isTeacher
+      ? getTeacherById((document.getElementById('qv-teacher-id') || {}).value)
+      : (appState.students || []).filter(function (s) { return String(s.id) === String((document.getElementById('qv-student-id') || {}).value); })[0];
+    qvEl.checked = !!(person && person.prayerNeed);
+    qvEl.disabled = !person;
+  }
+  const dtEl = document.getElementById('modal-prayer-need');
+  if (dtEl) {
+    const stu = currentEditingStudentId
+      ? (appState.students || []).filter(function (s) { return String(s.id) === String(currentEditingStudentId); })[0] : null;
+    dtEl.checked = !!(stu && stu.prayerNeed);
+    dtEl.disabled = !stu;
+  }
+}
+
 function careRowOf(stu) {
   const recs = visitationRecordsOf(stu.id);
   const last = recs.length ? recs[0] : null;
   const days = last ? dateDiffDays(last.date, getTodayString()) : null;
   const prayerRec = latestPrayerRecordOf(stu.id);
+  /* 심방 필요 = 최근 3주 연속 결석 또는 마지막 심방에서 [다음에 또 연락하기]를 체크한 학생.
+     그 뒤에 심방을 마저 하고 후속 체크를 풀거나 주일에 다시 나오면 저절로 빠진다. */
+  const weeks = studentAbsenceStreak(stu.id, currentAttendanceSunday());
+  const followup = !!(last && last.followup) && !attendedAfterDate(stu.id, last.date);
+  const reasons = [];
+  if (weeks >= ABSENCE_ALERT_WEEKS) reasons.push(weeks + '주 연속 결석');
+  if (followup) reasons.push('후속 연락');
   return {
     student: stu,
     count: recs.length,
     last: last,
     days: days,
+    weeks: weeks,
+    followup: followup,
+    reasons: reasons,
     prayerRec: prayerRec,
     prayer: prayerRec ? String(prayerRec.prayer || '').trim() : '',
-    need: !last || (days !== null && days >= CARE_NEED_DAYS)
+    prayerNeed: !!(stu && stu.prayerNeed),
+    need: reasons.length > 0
   };
 }
 
@@ -18353,13 +18518,14 @@ function careCountsOf(rows) {
   return {
     all: rows.length,
     need: rows.filter(function (r) { return r.need; }).length,
-    prayer: rows.filter(function (r) { return !!r.prayer; }).length
+    prayer: rows.filter(function (r) { return !!r.prayer || !!r.prayerNeed; }).length
   };
 }
 
 function filteredCareRows(rows) {
   if (careFilter === 'need') return rows.filter(function (r) { return r.need; });
-  if (careFilter === 'prayer') return rows.filter(function (r) { return !!r.prayer; });
+  /* 기도제목 글을 적은 학생 + 교사가 🙏 기도 필요로 표시한 학생을 함께 보여 준다 */
+  if (careFilter === 'prayer') return rows.filter(function (r) { return !!r.prayer || !!r.prayerNeed; });
   return rows;
 }
 
@@ -18381,12 +18547,14 @@ function careCardHtml(r) {
   const content = r.last && String(r.last.content || '').trim() ? String(r.last.content).trim() : '';
   let note = '';
   if (r.prayer) note += '<div class="care-note prayer"><span class="k">🙏</span>' + escapeHtml(r.prayer) + '</div>';
+  else if (r.prayerNeed) note += '<div class="care-note prayer"><span class="k">🙏</span>기도 필요로 표시함</div>';
   if (content) note += '<div class="care-note"><span class="k">💬</span>' + escapeHtml(content) + '</div>';
   return '<div class="care-card ' + tone + '" data-student-id="' + escapeHtml(stu.id) + '">' +
     '<div class="care-top">' +
       '<button type="button" class="care-nm" title="출석·심방 기록 보기" onclick="openStudentDetailModal(\'' + stu.id + '\')">' + escapeHtml(stu.name) + '</button>' +
       '<span class="badge ' + gradeBadge(stu.grade) + '">' + escapeHtml(classDisplayLabel(stu.grade, classShortLabel(cls))) + '</span>' +
-      (r.need ? '<span class="badge b-warn">심방 필요</span>' : '') +
+      (r.need ? '<span class="badge b-warn" title="' + escapeHtml((r.reasons || []).join(' · ')) + '">심방 필요</span>' : '') +
+      (r.prayerNeed ? '<span class="badge b-prayer" title="교사가 🙏 기도 필요로 표시한 학생">🙏 기도 필요</span>' : '') +
     '</div>' +
     '<div class="care-meta">' + meta + '</div>' +
     note +
@@ -18432,6 +18600,7 @@ function teacherCareRowOf(t) {
     last: last,
     days: days,
     prayer: prayerRec ? String(prayerRec.prayer || '').trim() : '',
+    prayerNeed: !!(t && t.prayerNeed),
     need: !last || (days !== null && days >= CARE_NEED_DAYS)
   };
 }
@@ -18465,6 +18634,7 @@ function teacherCareCardHtml(r) {
       '<span class="badge b-teacher">' + escapeHtml(teacherRolesLabel(t) || '교사') + '</span>' +
       (cls ? '<span class="badge ' + gradeBadge(cls.grade) + '">' + escapeHtml(classDisplayLabel(cls.grade, classShortLabel(cls))) + '</span>' : '') +
       (r.need ? '<span class="badge b-warn">심방 필요</span>' : '') +
+      (r.prayerNeed ? '<span class="badge b-prayer">🙏 기도 필요</span>' : '') +
     '</div>' +
     '<div class="care-meta">' + meta + '</div>' +
     note +
@@ -18516,8 +18686,8 @@ function renderVisitationCare() {
   if (scope) scope.textContent = careScopeLabel();
   const hint = document.getElementById('care-hint');
   if (hint) {
-    if (careFilter === 'need') hint.textContent = CARE_NEED_DAYS + '일 넘게 심방이 없는 학생' + (counts.need ? ' ' + counts.need + '명만 보입니다.' : '이 없습니다.');
-    else if (careFilter === 'prayer') hint.textContent = '기도제목을 적어 둔 학생' + (counts.prayer ? ' ' + counts.prayer + '명만 보입니다.' : '이 없습니다.');
+    if (careFilter === 'need') hint.textContent = '3주 이상 연속 결석했거나 후속 연락이 필요한 학생' + (counts.need ? ' ' + counts.need + '명만 보입니다.' : '이 없습니다.');
+    else if (careFilter === 'prayer') hint.textContent = '기도제목을 적었거나 🙏 기도 필요로 표시한 학생' + (counts.prayer ? ' ' + counts.prayer + '명만 보입니다.' : '이 없습니다.');
     else hint.textContent = '이름을 누르면 출석·심방 기록이 열립니다 · [➕ 심방]으로 바로 적기';
   }
 
@@ -18542,8 +18712,8 @@ function buildVisitationCareText() {
   const lines = [];
   lines.push('🙏 벧엘교회 초등부 · ' + careScopeLabel() + ' 심방·기도제목');
   lines.push('(' + getTodayString() + ' 기준 · 심방 필요 ' + counts.need + '명 / 기도제목 ' + counts.prayer + '명)');
-  if (careFilter === 'need') lines.push('※ ' + CARE_NEED_DAYS + '일 넘게 심방이 없는 학생만');
-  if (careFilter === 'prayer') lines.push('※ 기도제목을 적어 둔 학생만');
+  if (careFilter === 'need') lines.push('※ 3주 이상 연속 결석 · 후속 연락이 필요한 학생만');
+  if (careFilter === 'prayer') lines.push('※ 기도제목을 적었거나 🙏 기도 필요로 표시한 학생만');
   lines.push('');
   if (!rows.length) {
     lines.push('해당하는 학생이 없습니다.');
@@ -18558,6 +18728,7 @@ function buildVisitationCareText() {
     s += r.last ? ' — 최근 심방 ' + r.last.date + ' (' + daysAgoLabel(r.days) + ') · 심방 ' + r.count + '회'
       : ' — 심방 기록 없음';
     if (r.prayer) s += '\n   🙏 ' + r.prayer;
+    else if (r.prayerNeed) s += '\n   🙏 기도 필요';
     return s;
   };
   if (needRows.length) {
@@ -22369,6 +22540,7 @@ function openQuickVis(studentId) {
   if (f) f.checked = false;
   renderQuickVisContact(stu);
   renderQuickVisHistory(stu);
+  syncPrayerNeedChecks();
   openModal('quick-vis-modal');
 }
 
@@ -22419,6 +22591,7 @@ function openTeacherQuickVis(teacherId) {
   const f = document.getElementById('qv-followup');
   if (f) f.checked = false;
   renderQuickVisTeacherContact(t);
+  syncPrayerNeedChecks();
   openModal('quick-vis-modal');
 }
 function closeQuickVis() { closeModal('quick-vis-modal'); }
@@ -23952,6 +24125,75 @@ var BethelSync = (function () {
     return result;
   };
 })();
+
+/* ===== 새 판 자동 반영 =====
+   웹 주소(GitHub Pages)에 새 판을 올리면, 흥국 님이 새로고침을 누르지 않아도 그 판을 바로 불러온다.
+   · 같은 판이면 아무 것도 하지 않는다.
+   · 적던 내용을 잃지 않도록 입력·확인 창(.modal.open)이 떠 있으면 다음 기회로 미룬다.
+   · 이미 같은 판으로 한 번 새로고침했으면 다시 하지 않는다(sessionStorage) — 무한 반복 방지.
+   · 주소에 ?v=<판> 을 붙여 iOS 사파리·삼성 인터넷·인앱 브라우저의 index.html 캐시까지 함께 뚫는다.
+   · 내려받은 .html 파일(file:)과 피클 미니앱 화면에서는 서버 판을 확인하지 않는다. */
+const AUTO_BUILD_KEY = 'bethel_page_autobuild_v1';
+const AUTO_BUILD_GAP_MS = 30000;
+let autoBuildLastAt = 0;
+let autoBuildBusy = false;
+
+function autoBuildEligible() {
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return false;
+  if (window.pickleMiniApp || window.__PICKLE_MINI_APP__ || window.PickleMiniApp) return false;
+  return true;
+}
+
+function autoBuildModalOpen() {
+  return !!document.querySelector('.modal.open');
+}
+
+/* 적던 글을 잃지 않도록, 무언가 적어 둔 칸에 커서가 있으면 이번에는 넘긴다 */
+function autoBuildTyping() {
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = String(el.tagName || '').toUpperCase();
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return false;
+  return !!String(el.value == null ? '' : el.value).trim();
+}
+
+function autoBuildReload(build) {
+  let done = '';
+  try { done = sessionStorage.getItem(AUTO_BUILD_KEY) || ''; } catch (e) { done = ''; }
+  if (done === build) return false;
+  try { sessionStorage.setItem(AUTO_BUILD_KEY, build); } catch (e) { /* 기억하지 못하면 이번만 새로고침한다 */ }
+  location.replace(location.pathname + '?v=' + encodeURIComponent(build) + location.hash);
+  return true;
+}
+
+function checkForNewBuild(force) {
+  if (!autoBuildEligible()) return;
+  const now = Date.now();
+  if (!force && (autoBuildBusy || (now - autoBuildLastAt) < AUTO_BUILD_GAP_MS)) return;
+  autoBuildLastAt = now;
+  autoBuildBusy = true;
+  fetch('./version.json?t=' + now, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      autoBuildBusy = false;
+      const build = (j && j.build) ? String(j.build) : '';
+      if (!build) return;                                   /* 판 표시가 없으면 그대로 쓴다 */
+      if (build === APP_BUILD) {                            /* 이미 최신 판 — 다음 새 판을 기다린다 */
+        try { sessionStorage.removeItem(AUTO_BUILD_KEY); } catch (e) { /* 무시 */ }
+        return;
+      }
+      if (autoBuildModalOpen() || autoBuildTyping()) return;   /* 적던 내용을 지키고 다음 기회에 */
+      autoBuildReload(build);
+    })
+    .catch(function () { autoBuildBusy = false; });
+}
+
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible') checkForNewBuild(false);
+});
+window.addEventListener('pageshow', function () { checkForNewBuild(false); });
+window.addEventListener('focus', function () { checkForNewBuild(false); });
+setTimeout(function () { checkForNewBuild(false); }, 1200);
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
