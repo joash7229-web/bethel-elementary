@@ -3807,7 +3807,7 @@ body.large-font .talent-who b{font-size:15px}
                 <option value="선교·구제">선교·구제</option>
                 <option value="비품·교재">비품·교재</option>
                 <option value="교사·사역비">교사·사역비</option>
-                <option value="활동비">활동비</option>
+                <option value="임원 활동비">임원 활동비</option>
                 <option value="부서지원금">부서지원금</option>
                 <option value="기타">기타</option>
               </select>
@@ -18730,7 +18730,7 @@ const LEDGER_KINDS = ['예산청구', '지출', '기타수입'];
 const LEDGER_KIND_LABEL = { '예산청구': '예산 청구', '지출': '지출', '기타수입': '기타 수입' };
 function ledgerKindLabel(kind) { return LEDGER_KIND_LABEL[kind] || '지출'; }
 function ledgerIsIncome(rec) { return !!rec && rec.kind !== '지출'; }
-const LEDGER_CATS = ['간식·식비', '행사비', '선교·구제', '비품·교재', '교사·사역비', '활동비', '부서지원금', '기타'];
+const LEDGER_CATS = ['간식·식비', '행사비', '선교·구제', '비품·교재', '교사·사역비', '임원 활동비', '부서지원금', '기타'];
 /* 우리 교회 주보의 실제 예배 순서 그대로 8가지 */
 const DUTY_ROLES = ['경배와 찬양', '대표기도', '예물봉헌', '봉헌기도', '말씀', '결단 찬양', '축도', '광고'];
 const DUTY_FIELDS = [
@@ -19375,7 +19375,7 @@ const BUDGET_PLAN_PRESETS = [
   { cat: '선교·구제', memo: '선교 헌금 · 구제비' },
   { cat: '비품·교재', memo: '교재·비품 구입' },
   { cat: '교사·사역비', memo: '교사 간담회·사역 지원' },
-  { cat: '활동비', memo: '활동 지원' },
+  { cat: '임원 활동비', memo: '임원 활동 지원' },
   { cat: '예비비·기타', memo: '예상치 못한 지출' }
 ];
 /* 계획 항목 이름 → 장부 구분 이름 (같은 돈을 두 번 세지 않게 한 구분씩만 잇는다) */
