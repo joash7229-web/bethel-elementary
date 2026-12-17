@@ -1262,71 +1262,6 @@ body.simple-mode .sorter-chip{min-height:32px;padding:5px 10px;font-size:11.5px}
 .share-match-step .n{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--brass-bg);color:var(--brass);font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .share-match-step b{color:var(--strong);font-weight:800}
 .share-match-warn{font-size:11.5px;color:var(--amber);background:var(--t-amber);border:1px dashed rgba(163,119,28,.42);border-radius:10px;padding:8px 10px;line-height:1.6;font-weight:700;word-break:keep-all}
-
-/* ================= 👑 학생 임원 ================= */
-.b-officer,.off-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:7px;font-size:10.5px;font-weight:800;line-height:1.7;white-space:nowrap;border:1px solid rgba(163,120,46,.42);background:linear-gradient(165deg,rgba(185,138,53,.22),rgba(163,120,46,.12));color:var(--brass)}
-.off-badge.sm{padding:0 6px;font-size:10px}
-/* 위쪽 도구 줄 — 제목·인원·단추·직책 칩·찾기를 한 덩어리로 접어 두어, 탭을 열면 명단이 화면 위쪽에 바로 온다 */
-.off-top{padding:8px 12px 9px}
-.off-top-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
-.off-top-line .off-title{font-size:15px}
-.off-count{font-size:11px;font-weight:800;color:var(--brass);white-space:nowrap}
-.off-head-acts{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
-.off-head-acts .btn{white-space:nowrap}
-.off-sub{margin-top:2px;font-size:10.5px;line-height:1.45;word-break:keep-all}
-/* 직책 인원판 — 큰 카드 대신 작은 칩으로 접어 옆으로 밀어 본다 (누르면 그 직책만 보기) */
-.off-chips{display:flex;align-items:center;gap:5px;margin-top:6px;min-width:0}
-/* [전체]는 제자리에 두고 직책 칩만 옆으로 밀린다 */
-.off-chips-scroll{flex:1 1 auto;min-width:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.off-chips-scroll::-webkit-scrollbar{display:none}
-.off-chip-all{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:3px 10px;font-family:inherit;font-size:11px;font-weight:800;line-height:1.5;cursor:pointer;white-space:nowrap}
-.off-chip-all b{font-family:'Jua',sans-serif;font-size:12.5px;font-weight:400;color:var(--strong)}
-.off-chip-all.sel{background:var(--brass);border-color:transparent;color:#231a08}
-.off-chip-all.sel b{color:#231a08}
-.off-summary{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:0}
-.off-sum{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-family:inherit;font-size:11px;font-weight:700;line-height:1.5;color:var(--muted);cursor:pointer;white-space:nowrap}
-.off-sum .role{font-weight:800}
-.off-sum .n{font-family:'Jua',sans-serif;font-size:12.5px;line-height:1.4;color:var(--faint)}
-.off-sum .n small{font-size:10px;font-weight:700;font-family:inherit;margin-left:1px}
-.off-sum.on{border-color:rgba(163,120,46,.45);background:var(--brass-bg);color:var(--brass)}
-.off-sum.on .n{color:var(--brass)}
-.off-sum.sel{background:var(--brass);border-color:transparent;color:#231a08}
-.off-sum.sel .n{color:#231a08}
-/* 학년 · 찾기 — 한 줄로 붙여 둔다 */
-.off-tools{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
-.off-tools .select,.off-tools .input{padding:4px 9px;font-size:12px;border-radius:9px;min-width:0;min-height:34px}
-.off-tools .select{flex:0 1 auto;max-width:46%}
-.off-tools .input{flex:1 1 auto}
-.off-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 명단 — 이 화면의 주인공. 직책 배지·이름·학년반·연락·수정을 눌러 담은 줄 */
-.off-list-panel{padding:0;overflow:hidden}
-.off-roster{display:flex;flex-direction:column;min-width:0}
-.off-group{min-width:0}
-.off-group:empty{display:none}
-.off-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 11px 5px;border-top:1px solid var(--line);min-width:0}
-.off-group:first-child .off-row:first-child{border-top:0}
-.off-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;flex:1 1 auto;min-width:0;min-height:22px}
-.off-who .off-badge.sm{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.off-who .name-btn{font-size:13.5px;flex:0 0 auto}
-.off-cls{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-left:auto}
-.off-acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
-.off-acts .cbtn{flex:0 0 auto}
-.off-acts .btn-sm{padding:3px 8px;font-size:11px}
-.off-note{flex:1 1 100%;font-size:10.5px;font-weight:600;color:var(--faint);line-height:1.5;word-break:keep-all;min-width:0}
-.off-empty{padding:20px 14px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.75;font-weight:600}
-.off-empty b{display:block;margin-bottom:4px;font-size:13.5px;color:var(--strong);font-weight:800}
-.off-empty .off-empty-tip{display:block;margin-top:6px;font-size:11px;color:var(--faint)}
-/* 좁은 휴대폰 화면에서는 이름·반과 단추를 두 줄로 나눈다 — 한 줄에 우겨넣으면 이름이 한 글자씩 세로로 찢어진다 */
-@media (max-width:419px){
-  .off-top-line .off-head-acts{flex:1 1 100%;margin-left:0}
-  .off-top-line .off-head-acts .btn{flex:1 1 auto;justify-content:center}
-  .off-row .off-who{flex:1 1 100%}
-  .off-row .off-acts{flex:1 1 100%;justify-content:flex-end}
-}
-@media (prefers-color-scheme: dark){
-  .b-officer,.off-badge{background:linear-gradient(165deg,rgba(207,173,114,.2),rgba(163,120,46,.12));border-color:rgba(207,173,114,.45)}
-}
-
 /* ================= 🔍 통합 검색 ================= */
 .qsearch-wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 14px 8px}
 .qsearch-row{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:7px 10px;min-width:0}
@@ -2477,12 +2412,6 @@ body.simple-mode .att-memo{display:none}
   .empty p{font-size:14.5px}
   .empty span{font-size:12.5px}
 
-  /* 임원 명단 — 다섯 명이 첫 화면에 다 들어오게 줄을 조금 붙인다 */
-  .off-row{padding:3px 10px;gap:1px 5px}
-  .off-tools{margin-top:4px}
-  .off-tools .select,.off-tools .input{min-height:32px;padding:3px 8px}
-  .off-who{min-height:20px}
-
   /* 사진 넣기·지우기 단추는 한 줄에 */
   .photo-acts{flex-wrap:nowrap}
   .photo-acts .btn{flex:1 1 auto;min-width:0;font-size:13.5px;padding:9px 7px;gap:3px;white-space:nowrap}
@@ -2597,6 +2526,14 @@ body.simple-mode .att-memo{display:none}
 .st-act-btn.st-talent.on{background:var(--brass-bg);border-style:solid;border-color:var(--brass-2);color:var(--brass)}
 body.large-font .talent-acts button{font-size:12.5px;min-height:38px}
 body.large-font .talent-who b{font-size:15px}
+/* ＋1 · ＋3 · ＋5 — 출석 칸에서는 한 덩어리로 묶어 좁은 화면에서도 한 줄에 놓는다 */
+.talent-quick{display:inline-flex;gap:4px;flex:0 0 auto}
+.talent-quick .st-act-btn{padding:5px 7px;min-width:30px;text-align:center}
+.talent-plus3{display:inline-flex;gap:5px;flex:0 0 auto}
+@media (max-width:400px){
+  .talent-acts button{min-width:36px;padding:5px 6px;font-size:11px}
+  .talent-plus3{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -2633,9 +2570,6 @@ body.large-font .talent-who b{font-size:15px}
       </button>
       <button id="nav-tab-bulletins" data-simple="1" onclick="switchTab('bulletins')" class="tab tab-core"><span class="ic">📰</span> 주보
         <span id="badge-total-bulletins" class="tab-badge">0</span>
-      </button>
-      <button id="nav-tab-officers" data-simple="0" onclick="switchTab('officers')" class="tab tab-admin"><span class="ic">👑</span> 학생 임원
-        <span id="badge-total-officers" class="tab-badge hidden">0</span>
       </button>
       <button id="nav-tab-teachers" data-simple="0" onclick="switchTab('teachers')" class="tab tab-admin"><span class="ic">🧑‍🏫</span> 교사 관리
         <span id="badge-total-teachers" class="tab-badge">0</span>
@@ -3001,46 +2935,6 @@ body.large-font .talent-who b{font-size:15px}
 
   </section>
 
-  <!-- ===== TAB : 👑 학생 임원 ===== -->
-  <section id="section-officers" class="tab-section hidden">
-
-    <div class="panel off-top">
-      <div class="off-top-line">
-        <h2 class="panel-title off-title">👑 학생 임원</h2>
-        <span id="officer-roster-summary" class="off-count">임원 0명</span>
-        <div class="off-head-acts">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-officer-add" onclick="openOfficerModal()">+ 임원 지정</button>
-          <button type="button" class="btn btn-kakao btn-sm" id="officer-share-btn" onclick="shareOfficerRoster()">📤 카톡 공유</button>
-          <button type="button" class="btn btn-outline btn-sm" id="officer-csv-btn" onclick="exportOfficersCSV()">CSV 내보내기</button>
-        </div>
-      </div>
-      <p class="panel-sub off-sub">회장·부회장·총무·서기·회계·부장·찬양팀·반장·부반장·새가족팀 — 이름을 누르면 신상카드가 열립니다.</p>
-      <div class="off-chips" role="group" aria-label="직책별 인원">
-        <button type="button" id="officer-chip-all" class="off-chip-all sel" onclick="setOfficerRoleFilter('')" aria-pressed="true" title="전체 임원 보기">전체 <b id="officer-chip-all-count">0</b></button>
-        <div class="off-chips-scroll">
-          <div id="officer-summary" class="off-summary"></div>
-        </div>
-      </div>
-      <div class="off-tools">
-        <label class="off-sr" for="officer-filter-grade">학년</label>
-        <select id="officer-filter-grade" class="select" onchange="renderOfficersView()">
-          <option value="ALL">전체 학년</option>
-          <option value="4학년">4학년</option>
-          <option value="5학년">5학년</option>
-          <option value="6학년">6학년</option>
-          <option value="새가족반">새가족반</option>
-        </select>
-        <label class="off-sr" for="officer-search">찾기</label>
-        <input type="text" id="officer-search" class="input" oninput="renderOfficersView()" placeholder="이름·직책·반 찾기" />
-      </div>
-    </div>
-
-    <div class="panel off-list-panel">
-      <div id="officer-roster" class="off-roster"></div>
-    </div>
-
-  </section>
-
   <!-- ===== TAB : 🪙 달란트 (초등부) ===== -->
   <section id="section-talent" class="tab-section hidden">
 
@@ -3048,7 +2942,7 @@ body.large-font .talent-who b{font-size:15px}
       <div class="panel-head">
         <div>
           <h2 class="panel-title">🪙 달란트</h2>
-          <p class="panel-sub">출석·암송·전도를 하면 한 번 눌러 주고, 달란트 잔치에서 쓰면 차감합니다. 숫자는 선생님들 화면에 바로 함께 저장됩니다.</p>
+          <p class="panel-sub">출석·암송·전도를 하면 <b>＋1·＋3·＋5</b> 중 하나를 눌러 주고, 달란트 잔치에서 쓰면 차감합니다. 숫자는 선생님들 화면에 바로 함께 저장됩니다.</p>
         </div>
         <button type="button" class="btn btn-kakao btn-sm" id="talent-share-btn" onclick="shareTalentSummary()">📤 반별 현황 카톡</button>
       </div>
@@ -3059,7 +2953,7 @@ body.large-font .talent-who b{font-size:15px}
       <div class="panel-head">
         <div>
           <h3 class="panel-title">➕ 한 번에 지급</h3>
-          <p class="panel-sub">반을 고르고 <b>＋1</b>을 누르면 그 반 학생 모두에게 바로 들어갑니다.</p>
+          <p class="panel-sub">반을 고르고 <b>＋1</b>·<b>＋3</b>·<b>＋5</b> 중 하나를 누르면 그 반 학생 모두에게 바로 들어갑니다.</p>
         </div>
       </div>
       <div class="talent-bulk">
@@ -3078,10 +2972,10 @@ body.large-font .talent-who b{font-size:15px}
         </label>
         <div class="talent-chips" role="group" aria-label="한 번에 지급">
           <button type="button" class="talent-give" onclick="talentBulkGive(1)">＋1</button>
-          <button type="button" class="talent-give" onclick="talentBulkGive(2)">＋2</button>
+          <button type="button" class="talent-give" onclick="talentBulkGive(3)">＋3</button>
           <button type="button" class="talent-give" onclick="talentBulkGive(5)">＋5</button>
         </div>
-        <p class="talent-info" id="talent-bulk-info">대상 학생을 확인한 뒤 [＋1]을 눌러 주세요.</p>
+        <p class="talent-info" id="talent-bulk-info">대상 학생을 확인한 뒤 [＋1]·[＋3]·[＋5] 중 하나를 눌러 주세요.</p>
         <datalist id="talent-reason-list"></datalist>
       </div>
     </div>
@@ -3913,7 +3807,7 @@ body.large-font .talent-who b{font-size:15px}
                 <option value="선교·구제">선교·구제</option>
                 <option value="비품·교재">비품·교재</option>
                 <option value="교사·사역비">교사·사역비</option>
-                <option value="임원 활동비">임원 활동비</option>
+                <option value="활동비">활동비</option>
                 <option value="부서지원금">부서지원금</option>
                 <option value="기타">기타</option>
               </select>
@@ -4027,7 +3921,7 @@ body.large-font .talent-who b{font-size:15px}
             <label class="label" for="duty-part2-1">2부 순서 <span style="font-weight:700;color:var(--muted)">(있을 때만)</span></label>
             <div class="duty-part2-row">
               <input type="text" id="duty-part2-1" class="input" placeholder="예: 분반모임 · 각 반 교사" />
-              <input type="text" id="duty-part2-2" class="input" placeholder="예: 레크리에이션 · 임원진" aria-label="2부 순서 두 번째" />
+              <input type="text" id="duty-part2-2" class="input" placeholder="예: 레크리에이션 · 찬양팀" aria-label="2부 순서 두 번째" />
             </div>
           </div>
         </div>
@@ -4049,7 +3943,7 @@ body.large-font .talent-who b{font-size:15px}
             </div>
             <div class="field">
               <label class="label" for="duty-notice">8. 광고</label>
-              <input type="text" id="duty-notice" class="input" list="duty-name-list" placeholder="예: 임원진" />
+              <input type="text" id="duty-notice" class="input" list="duty-name-list" placeholder="예: 교사" />
             </div>
           </div>
           <p class="duty-fixed-note">새 주일을 열면 이 네 칸은 지난번에 저장한 값(처음이면 기본값)으로 채워집니다. 바꾸면 다음 주일에도 그 값이 이어집니다.</p>
@@ -4210,7 +4104,7 @@ body.large-font .talent-who b{font-size:15px}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">처음 상태(빈 명단)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-17 22:50</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-18 05:10</p>
       </div>
 
     </div>
@@ -4544,7 +4438,6 @@ body.large-font .talent-who b{font-size:15px}
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
             <span id="modal-stu-badge" class="badge" style="background:rgba(255,255,255,.14);color:var(--head-fg)">4학년 · 1반</span>
             <h3 id="modal-stu-title">학생 개인신상</h3>
-            <span id="modal-stu-officer" class="b-officer hidden"></span>
           </div>
         </div>
       </div>
@@ -4687,7 +4580,7 @@ body.large-font .talent-who b{font-size:15px}
         <div class="form-grid g2">
           <div class="field">
             <label class="label" for="edit-stu-school">학교 / 학년반</label>
-            <input type="text" id="edit-stu-school" class="input" placeholder="예: OO고 4학년 2반" />
+            <input type="text" id="edit-stu-school" class="input" placeholder="예: OO초등학교 4학년 2반" />
           </div>
           <div class="field">
             <label class="label" for="edit-stu-address">거주지</label>
@@ -4701,21 +4594,6 @@ body.large-font .talent-who b{font-size:15px}
         </div>
 
         <div id="modal-newcomer-box" class="nc-modal hidden"></div>
-
-        <div class="field">
-          <span class="label" id="edit-stu-officer-label">👑 임원 직책 <span class="label-note">여러 개 선택해도 됩니다</span></span>
-          <div id="edit-stu-officer-chips" class="role-chip-grid" role="group" aria-labelledby="edit-stu-officer-label"></div>
-          <div class="form-grid g2" style="margin-top:8px">
-            <div class="field">
-              <label class="label" for="edit-stu-officer-term">임기</label>
-              <input type="text" id="edit-stu-officer-term" class="input" placeholder="예: 2026학년도" />
-            </div>
-            <div class="field">
-              <label class="label" for="edit-stu-officer-note">임원 메모</label>
-              <input type="text" id="edit-stu-officer-note" class="input" placeholder="예: 기도 담당" />
-            </div>
-          </div>
-        </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line);flex-wrap:wrap">
           <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -4773,61 +4651,6 @@ body.large-font .talent-who b{font-size:15px}
       <button type="button" class="btn btn-outline" onclick="closeQuickProfileModal()">닫기</button>
       <button type="button" class="btn btn-primary" id="qp-save-btn" onclick="saveQuickProfile()">💾 한 번에 저장</button>
     </div>
-  </div>
-</div>
-
-<!-- ===== 👑 학생 임원 지정 모달 ===== -->
-<div id="officer-modal" class="modal">
-  <div class="modal-box narrow">
-    <div class="modal-head">
-      <div>
-        <h3 id="officer-modal-title">👑 학생 임원 지정</h3>
-        <p id="officer-modal-sub">학생을 고르고 직책을 눌러 주세요. 한 학생에게 여러 직책도 됩니다.</p>
-      </div>
-      <button class="modal-close" onclick="closeOfficerModal()" aria-label="닫기">✕</button>
-    </div>
-    <form id="officer-form" onsubmit="saveOfficerAssignment(event)">
-      <div class="modal-body">
-        <div class="field">
-          <label class="label" for="officer-student-search">학생 찾기</label>
-          <input type="text" id="officer-student-search" class="input" placeholder="이름·반으로 찾기 (비우면 전체)" oninput="filterOfficerStudentOptions()" />
-        </div>
-        <div class="field">
-          <label class="label" for="officer-student">학생 <span class="req">*</span></label>
-          <select id="officer-student" class="select" required onchange="onOfficerStudentChange()"></select>
-        </div>
-        <div class="field">
-          <span class="label">직책 <span class="label-note">여러 개 선택해도 됩니다</span></span>
-          <div id="officer-role-chips" class="role-chip-grid" role="group" aria-label="학생 임원 직책"></div>
-        </div>
-        <div class="field">
-          <label class="label" for="officer-custom-role">직접 입력 (기타 직책)</label>
-          <div style="display:flex;gap:6px;align-items:center;min-width:0">
-            <input type="text" id="officer-custom-role" class="input" placeholder="예: 기도팀 · 미디어팀" style="flex:1 1 auto;min-width:0" />
-            <button type="button" class="btn btn-sm btn-outline" id="officer-custom-add" onclick="addOfficerCustomRole()" style="flex:0 0 auto;white-space:nowrap">+ 추가</button>
-          </div>
-        </div>
-        <div class="form-grid g2">
-          <div class="field">
-            <label class="label" for="officer-term">임기</label>
-            <input type="text" id="officer-term" class="input" placeholder="예: 2026학년도 1학기" />
-          </div>
-          <div class="field">
-            <label class="label" for="officer-note">메모</label>
-            <input type="text" id="officer-note" class="input" placeholder="예: 3월부터" />
-          </div>
-        </div>
-        <div class="hint-box">
-          <span class="k">Tip</span>
-          <span>여기서 지정한 직책은 그 학생의 <b>개인신상 카드 → 임원 직책</b>에 그대로 보이고, 거기서 바꾸어도 이 화면에 바로 반영됩니다.</span>
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-soft-red hidden" id="officer-remove-btn" onclick="removeOfficerAssignment()">직책 해제</button>
-        <button type="button" class="btn btn-outline" onclick="closeOfficerModal()">닫기</button>
-        <button type="submit" class="btn btn-primary" id="officer-save-btn">저장</button>
-      </div>
-    </form>
   </div>
 </div>
 
@@ -5796,7 +5619,6 @@ const TAB_MENUS = [
   { id: 'events', label: '행사', ic: '📅' },
   { id: 'bulletins', label: '주보', ic: '📰' },
   { id: 'teachers', label: '교사 관리', ic: '🧑‍🏫' },
-  { id: 'officers', label: '학생 임원', ic: '👑' },
   { id: 'meetings', label: '교사회의록', ic: '📝' },
   { id: 'announcements', label: '부서 공지', ic: '📢' },
   { id: 'offerings', label: '헌금 관리', ic: '💰' },
@@ -6442,8 +6264,7 @@ function normalizeStudents(list) {
     if (s && s.grade === NEW_FAMILY_GRADE && !s.team) s.team = NEW_FAMILY_TEAM_CODE;
     /* 새가족 4주 정착 체크 — 저장값이 있으면 [true/false × 4] 로 맞춰 둔다 */
     if (s && Array.isArray(s.newcomerSteps)) s.newcomerSteps = normalizeNewcomerSteps(s.newcomerSteps);
-    /* 임원 직책도 모두 같은 모양으로 맞춰 둔다 (기존 학생은 빈 직책으로 그대로 둔다) */
-    return normalizeStudentOfficerFields(s);
+    return s;
   });
 }
 
@@ -6668,19 +6489,27 @@ function talentGiveOne(studentId, delta, reason) {
   return true;
 }
 
-/* 주일 출석 탭 학생 칸의 원터치 버튼 — 한 번 누르면 1개 */
-function talentQuickGive(studentId, ev) {
+/* 주일 출석 탭 학생 칸의 원터치 단추 — ＋1 · ＋3 · ＋5 를 한 묶음으로 */
+function talentQuickGive(studentId, delta, ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
-  return talentGiveOne(studentId, 1, '주일 출석');
+  const d = talentInt(delta) || 1;
+  return talentGiveOne(studentId, d, d === 1 ? '주일 출석' : '달란트 지급');
 }
 
 function talentBadgeHtml(studentId) {
   const n = talentBalance(studentId);
   return '<span class="badge b-talent" title="지금 달란트 ' + n + '개">🪙 ' + n + '</span>';
 }
+/* ＋１·＋３·＋５ 는 한 덩어리(.talent-quick)로 묶어 좁은 화면에서도 한 줄에 놀리지 않는다 */
 function talentQuickBtnHtml(studentId) {
-  return '<button type="button" class="st-act-btn st-talent' + (talentBalance(studentId) > 0 ? ' on' : '') + '"' +
-    ' onclick="talentQuickGive(\'' + studentId + '\', event)" title="달란트 1개 주기 (출석·암송·전도)">🪙 +1</button>';
+  const on = talentBalance(studentId) > 0 ? ' on' : '';
+  const one = '<button type="button" class="st-act-btn st-talent' + on + '"' +
+    ' onclick="talentQuickGive(\'' + studentId + '\', 1, event)" title="달란트 1개 주기 (출석·암송·전도)">🪙 +1</button>';
+  const three = '<button type="button" class="st-act-btn st-talent' + on + '"' +
+    ' onclick="talentQuickGive(\'' + studentId + '\', 3, event)" title="달란트 3개 주기">+3</button>';
+  const five = '<button type="button" class="st-act-btn st-talent' + on + '"' +
+    ' onclick="talentQuickGive(\'' + studentId + '\', 5, event)" title="달란트 5개 주기">+5</button>';
+  return '<span class="talent-quick">' + one + three + five + '</span>';
 }
 
 /* ------------------------------ 화면 ------------------------------ */
@@ -6842,8 +6671,11 @@ function renderTalentStudentList() {
       '<div class="talent-who"><b>' + escapeHtml(s.name) + '</b><span>' + escapeHtml(classDisplayName(cls)) + '</span></div>' +
       '<span class="talent-bal' + (n > 0 ? '' : ' zero') + '">🪙 ' + n + '</span>' +
       '<div class="talent-acts">' +
-        '<button type="button" class="t-plus" onclick="talentRowGive(\'' + s.id + '\',1)">＋1</button>' +
-        '<button type="button" class="t-plus" onclick="talentRowGive(\'' + s.id + '\',5)">＋5</button>' +
+        '<span class="talent-plus3">' +
+          '<button type="button" class="t-plus" onclick="talentRowGive(\'' + s.id + '\',1)">＋1</button>' +
+          '<button type="button" class="t-plus" onclick="talentRowGive(\'' + s.id + '\',3)">＋3</button>' +
+          '<button type="button" class="t-plus" onclick="talentRowGive(\'' + s.id + '\',5)">＋5</button>' +
+        '</span>' +
         '<button type="button" class="t-minus" onclick="talentRowGive(\'' + s.id + '\',-1)">−1</button>' +
         '<button type="button" onclick="openTalentEntryModal(\'' + s.id + '\')">직접</button>' +
       '</div>' +
@@ -7245,14 +7077,6 @@ function updateGlobalBadges() {
   const teacherBadge = document.getElementById('badge-total-teachers');
   if (teacherBadge) teacherBadge.textContent = (appState.teachers || []).length;
 
-  const officerCount = (appState.students || []).filter(isStudentOfficer).length;
-  const offBadge = document.getElementById('badge-total-officers');
-  if (offBadge) {
-    offBadge.textContent = officerCount;
-    if (officerCount > 0) offBadge.classList.remove('hidden');
-    else offBadge.classList.add('hidden');
-  }
-
   const followupCount = appState.visitations.filter(function (v) { return v.followup; }).length;
   const fBadge = document.getElementById('badge-followup-count');
   if (fBadge) {
@@ -7332,7 +7156,6 @@ function switchTab(tabName) {
   if (tabName === 'bulletins') renderBulletinsView();
   if (tabName === 'students') { populateTeamFilterSelect('stu'); renderStudentsView(); }
   if (tabName === 'talent') renderTalentView();
-  if (tabName === 'officers') renderOfficersView();
   if (tabName === 'teachers') { populateTeacherClassFilter(); renderTeachersView(); }
   if (tabName === 'visitation') renderVisitationView();
   if (tabName === 'events') renderEventsView();
@@ -7352,12 +7175,6 @@ function switchTab(tabName) {
   /* 어느 탭을 눌러도 그 화면의 첫 줄이 고정 머리말에 가려지지 않고 온전히 보이게 —
      화면 첫 부분을 고정 머리말 바로 아래로 맞춘다(맨 위에 있을 때는 검색창을 그대로 둔다). */
   if (window.scrollY > 0) {
-    scrollSectionUnderMasthead(target);
-    if (window.requestAnimationFrame) {
-      window.requestAnimationFrame(function () { scrollSectionUnderMasthead(target); });
-    }
-  } else if (tabName === 'officers' && target) {
-    /* 임원 명단이 화면의 주인공이 되게 — 공지·알림 줄이 위에 있어도 명단이 첫 화면에 들어온다 */
     scrollSectionUnderMasthead(target);
     if (window.requestAnimationFrame) {
       window.requestAnimationFrame(function () { scrollSectionUnderMasthead(target); });
@@ -8425,7 +8242,6 @@ function attendanceRowHtml(stu, idx, dayRecords, dateStr) {
           (hasFollowup ? '<span class="dot-follow" title="후속 심방 필요"></span>' : '') +
         '</button>' +
         '<span class="att-sub">출석 인정 <b class="t-green">' + attendedCountOf(sun) + '</b> · 결석 <b class="t-red">' + sun.absent + '</b> · 심방 <b>' + visCount + '</b></span>' +
-        officerBadgeHtml(stu) +
         talentBadgeHtml(stu.id) +
         newFamilyBadgeHtml(stu) +
         absenceBadgeHtml(studentAbsenceStreak(stu.id)) +
@@ -8955,7 +8771,7 @@ function renderStudentsView() {
     return '<tr>' +
       '<td><span class="badge ' + gradeBadge(stu.grade) + '">' + stu.grade + '</span>' + (classShortLabel(cls) !== stu.grade ? ' <b style="font-size:12px">' + escapeHtml(classShortLabel(cls)) + '</b>' : '') + '</td>' +
       '<td style="color:var(--brass);font-weight:700">' + escapeHtml(cls.teacher || '-') + '</td>' +
-      '<td style="font-weight:800;color:var(--strong)">' + studentAvatarHtml(stu, 'xs', 'av-gap') + '<button type="button" class="name-btn" title="출석·심방 기록 보기" onclick="openStudentDetailModal(\'' + stu.id + '\')">' + escapeHtml(stu.name) + '</button>' + officerBadgeHtml(stu) + newFamilyBadgeHtml(stu) + absenceBadgeHtml(studentAbsenceStreak(stu.id)) + '</td>' +
+      '<td style="font-weight:800;color:var(--strong)">' + studentAvatarHtml(stu, 'xs', 'av-gap') + '<button type="button" class="name-btn" title="출석·심방 기록 보기" onclick="openStudentDetailModal(\'' + stu.id + '\')">' + escapeHtml(stu.name) + '</button>' + newFamilyBadgeHtml(stu) + absenceBadgeHtml(studentAbsenceStreak(stu.id)) + '</td>' +
       '<td><span class="' + (stu.gender === '여' ? 't-red' : '') + '" style="font-weight:700;font-size:11.5px">' + stu.gender + '</span> ' +
         '<span class="badge ' + levelBadge(stu.level) + '">' + escapeHtml(levelLabel(stu.level)) + '</span></td>' +
       '<td style="font-size:11.5px">' + studentTableContactHtml(stu) + '</td>' +
@@ -9017,7 +8833,6 @@ function studentCardHtml(stu) {
       '<span class="badge ' + levelBadge(stu.level) + '">' + escapeHtml(levelLabel(stu.level)) + '</span>' +
       '<span class="badge ' + (stu.gender === '여' ? 'b-sex-f' : 'b-sex-m') + ' ml">' + stu.gender + '</span>' +
       (String(stu.memo || '').trim() ? '<span class="badge b-warn" title="특이사항 있음">⚠️</span>' : '') +
-      officerBadgeHtml(stu) +
     '</div>' +
     '<div class="stu-name">' +
       '<div class="stu-name-main">' +
@@ -9059,7 +8874,6 @@ function confirmDeleteStudentById(studentId) {
     if (currentEditingStudentId === studentId) closeStudentDetailModal();
     renderAttendanceView();
     renderStudentsView();
-    if (currentTab === 'officers') renderOfficersView();
     showToast("'" + stu.name + "' 학생을 삭제했습니다.");
   });
 }
@@ -11857,7 +11671,6 @@ function refreshAfterClassChange() {
   updateGlobalBadges();
   updateGlobalBriefingBar();
   if (currentTab === 'students') renderStudentsView();
-  else if (currentTab === 'officers') renderOfficersView();
   else if (currentTab === 'teachers') renderTeachersView();
   else if (currentTab === 'visitation') renderVisitationView();
   else if (currentTab === 'events') renderEventsView();
@@ -11892,13 +11705,10 @@ function globalSearchMatches(rawQuery) {
   (appState.students || []).forEach(function (s) {
     const cls = getClassInfo(s.grade, s.team);
     const hay = [s.name, s.grade, s.team, classShortLabel(cls), studentClassLabel(s),
-      s.officerRole, s.memo, s.school, s.address, levelLabel(s.level), s.phone, s.parentPhone].join(' ');
+      s.memo, s.school, s.address, levelLabel(s.level), s.phone, s.parentPhone].join(' ');
     if (searchHit(hay, q, qDigits)) out.students.push(s);
   });
-  /* 직책을 맡은 학생을 먼저 보여 준다 */
   out.students.sort(function (a, b) {
-    const oa = isStudentOfficer(a) ? 0 : 1, ob = isStudentOfficer(b) ? 0 : 1;
-    if (oa !== ob) return oa - ob;
     return String(a.name).localeCompare(String(b.name), 'ko');
   });
 
@@ -11975,7 +11785,6 @@ function globalSearchPanelHtml(res) {
         studentAvatarHtml(s, 'xs') +
         '<span class="badge ' + gradeBadge(s.grade) + '">' + escapeHtml(s.grade) + '</span>' +
         '<b class="qres-name">' + escapeHtml(s.name) + '</b>' +
-        officerBadgeHtml(s) +
         (bits.length ? '<span class="qres-meta">' + escapeHtml(bits.join(' · ')) + '</span>' : '') +
       '</div>' +
       (acts ? '<div class="qres-acts">' + acts + '</div>' : '') +
@@ -12215,486 +12024,6 @@ function pickSearchBulletin(id) {
   }
   flashSearchTarget('[data-bulletin-id="' + id + '"]');
 }
-
-/* --------------------------- 👑 학생 임원 --------------------------- */
-/* 직책은 한 학생에게 여러 개를 붙일 수 있다. 이 순서가 곧 명단의 우선순위다. */
-const STUDENT_OFFICER_ROLES = ['회장', '부회장', '총무', '서기', '회계', '부장', '찬양팀', '반장', '부반장', '새가족팀'];
-const OFFICER_ROLE_SEP = ' · ';
-let officerEditStudentId = '';
-/* 직책 칩으로 고른 직책 — 빈 글자면 전체 임원을 보여 준다 */
-let officerRoleFilter = '';
-
-/* 저장된 직책 글('회장 · 서기')을 낱개로 나눈다 */
-function splitOfficerRoleText(text) {
-  return String(text == null ? '' : text)
-    .split(/[·⋅,/|;]+/)
-    .map(function (s) { return s.trim(); })
-    .filter(Boolean);
-}
-
-function officerRoleRank(role) {
-  const i = STUDENT_OFFICER_ROLES.indexOf(role);
-  return i === -1 ? STUDENT_OFFICER_ROLES.length : i;
-}
-
-/* 정해진 직책은 우선순위대로, 직접 입력한 직책은 뒤에 이름순으로 모은다 */
-function normalizeOfficerRoles(list) {
-  const known = [], extra = [];
-  (Array.isArray(list) ? list : []).forEach(function (raw) {
-    const role = String(raw == null ? '' : raw).trim();
-    if (!role) return;
-    if (STUDENT_OFFICER_ROLES.indexOf(role) !== -1) {
-      if (known.indexOf(role) === -1) known.push(role);
-    } else if (extra.indexOf(role) === -1) extra.push(role);
-  });
-  known.sort(function (a, b) { return officerRoleRank(a) - officerRoleRank(b); });
-  extra.sort(function (a, b) { return String(a).localeCompare(String(b), 'ko'); });
-  return known.concat(extra);
-}
-
-/* 학생 한 명의 직책 — officerRoles 배열이 기준, 옛 officerRole 글도 읽어 준다 */
-function officerRolesOf(stu) {
-  if (!stu || typeof stu !== 'object') return [];
-  let list = [];
-  if (Array.isArray(stu.officerRoles)) list = list.concat(stu.officerRoles);
-  list = list.concat(splitOfficerRoleText(stu.officerRole));
-  return normalizeOfficerRoles(list);
-}
-
-/* 저장값을 읽을 때 모든 학생이 같은 모양(officerRoles 배열 + 임기·메모 글)이 되게 맞춘다 */
-function normalizeStudentOfficerFields(stu) {
-  if (!stu || typeof stu !== 'object') return stu;
-  const roles = officerRolesOf(stu);
-  stu.officerRoles = roles;
-  stu.officerRole = roles.join(OFFICER_ROLE_SEP);
-  stu.officerTerm = String(stu.officerTerm == null ? '' : stu.officerTerm).trim();
-  stu.officerNote = String(stu.officerNote == null ? '' : stu.officerNote).trim();
-  return stu;
-}
-
-function isStudentOfficer(stu) { return officerRolesOf(stu).length > 0; }
-function officerRolesLabel(stu) { return officerRolesOf(stu).join(OFFICER_ROLE_SEP); }
-function officerStudents() { return appState.students.filter(isStudentOfficer); }
-
-/* 이름 옆에 붙는 작은 직책 배지 */
-function officerBadgeHtml(stu) {
-  const roles = officerRolesOf(stu);
-  if (!roles.length) return '';
-  const label = roles[0] + (roles.length > 1 ? ' 외 ' + (roles.length - 1) : '');
-  return '<span class="off-badge" title="임원 직책: ' + escapeHtml(officerRolesLabel(stu)) + '">👑 ' + escapeHtml(label) + '</span>';
-}
-
-function officerStudentSort(a, b) {
-  const ga = GRADE_ORDER.indexOf(a.grade), gb = GRADE_ORDER.indexOf(b.grade);
-  const ra = ga === -1 ? 99 : ga, rb = gb === -1 ? 99 : gb;
-  if (ra !== rb) return ra - rb;
-  const ca = String(a.team || ''), cb = String(b.team || '');
-  if (ca !== cb) return ca.localeCompare(cb, 'ko');
-  return String(a.name).localeCompare(String(b.name), 'ko');
-}
-
-/* 직책 우선순위대로 묶는다 — 회장 → 부회장 → 총무 → … → 직접 입력 직책 */
-function officerGroupsFor(list) {
-  const byRole = {};
-  (list || []).forEach(function (stu) {
-    officerRolesOf(stu).forEach(function (role) {
-      if (!byRole[role]) byRole[role] = [];
-      byRole[role].push(stu);
-    });
-  });
-  const order = STUDENT_OFFICER_ROLES.slice();
-  Object.keys(byRole).forEach(function (r) { if (order.indexOf(r) === -1) order.push(r); });
-  const groups = [];
-  order.forEach(function (role) {
-    const members = byRole[role];
-    if (!members || !members.length) return;
-    members.sort(officerStudentSort);
-    groups.push({ role: role, members: members });
-  });
-  return groups;
-}
-
-function officerRowHtml(stu, role) {
-  const info = splitPhoneText(stu.phone);
-  const contact = info.digits
-    ? contactButtonsHtml(info.digits, 'mini-all')
-    : '<button type="button" class="cbtn cbtn-brass cbtn-mini" onclick="jumpToStudentPhoneFromList(\'' + stu.id + '\',\'student\')">✏️ 번호 입력</button>';
-  const noteBits = [];
-  if (stu.officerTerm) noteBits.push('임기 ' + stu.officerTerm);
-  if (stu.officerNote) noteBits.push(stu.officerNote);
-  /* 이 줄의 직책을 앞에 두고 같이 맡은 직책을 뒤에 붙인다 — 한 학생이 여러 직책이어도 명단에는 한 줄로 */
-  const roleLabel = [role].concat(officerRolesOf(stu).filter(function (r) { return r !== role; })).join(OFFICER_ROLE_SEP);
-  return '<div class="off-row" data-student-id="' + stu.id + '" data-role="' + escapeHtml(role) + '">' +
-    '<div class="off-who">' +
-      '<span class="off-badge sm" title="임원 직책: ' + escapeHtml(officerRolesLabel(stu)) + '">👑 ' + escapeHtml(roleLabel) + '</span>' +
-      (studentPhotoOf(stu) ? studentAvatarHtml(stu, 'xs') : '') +
-      '<button type="button" class="name-btn" title="출석·심방 기록 보기" onclick="openStudentDetailModal(\'' + stu.id + '\')">' + escapeHtml(stu.name) + '</button>' +
-      '<span class="off-cls">' + escapeHtml(studentClassLabel(stu)) + '</span>' +
-    '</div>' +
-    '<div class="off-acts">' + contact +
-      '<button type="button" class="btn btn-sm btn-soft" onclick="openOfficerModal(\'' + stu.id + '\')">수정</button>' +
-      '<button type="button" class="btn btn-sm btn-soft-red" onclick="confirmRemoveOfficerRoles(\'' + stu.id + '\')">해제</button>' +
-    '</div>' +
-    (noteBits.length ? '<div class="off-note">' + escapeHtml(noteBits.join(' · ')) + '</div>' : '') +
-  '</div>';
-}
-
-function renderOfficersView() {
-  const gradeEl = document.getElementById('officer-filter-grade');
-  const searchEl = document.getElementById('officer-search');
-  const grade = gradeEl ? gradeEl.value : 'ALL';
-  const keyword = searchEl ? String(searchEl.value || '').trim().toLowerCase() : '';
-  const all = officerStudents();
-
-  /* 직책별 인원 — 전체 임원 기준 */
-  const counts = {};
-  all.forEach(function (stu) {
-    officerRolesOf(stu).forEach(function (r) { counts[r] = (counts[r] || 0) + 1; });
-  });
-
-  /* 직접 적어 넣었던 직책이 통째로 사라졌으면 전체 보기로 돌린다 (인원 0인 기본 직책은 그대로 걸러 본다) */
-  if (officerRoleFilter && STUDENT_OFFICER_ROLES.indexOf(officerRoleFilter) === -1 && !counts[officerRoleFilter]) {
-    officerRoleFilter = '';
-  }
-
-  const pool = all.filter(function (stu) {
-    if (grade && grade !== 'ALL' && stu.grade !== grade) return false;
-    if (officerRoleFilter && officerRolesOf(stu).indexOf(officerRoleFilter) === -1) return false;
-    if (!keyword) return true;
-    const hay = (stu.name + ' ' + officerRolesLabel(stu) + ' ' + stu.grade + ' ' + studentClassLabel(stu) + ' ' +
-      (stu.officerTerm || '') + ' ' + (stu.officerNote || '')).toLowerCase();
-    return hay.indexOf(keyword) !== -1;
-  });
-
-  /* 직책 칩 — 누르면 그 직책만, [전체]를 누르면 다시 모든 임원 */
-  const allChip = document.getElementById('officer-chip-all');
-  if (allChip) {
-    allChip.classList.toggle('sel', !officerRoleFilter);
-    allChip.setAttribute('aria-pressed', officerRoleFilter ? 'false' : 'true');
-  }
-  const allChipN = document.getElementById('officer-chip-all-count');
-  if (allChipN) allChipN.textContent = all.length;
-
-  const summaryEl = document.getElementById('officer-summary');
-  if (summaryEl) {
-    const roleOrder = STUDENT_OFFICER_ROLES.slice();
-    Object.keys(counts).sort(function (a, b) { return String(a).localeCompare(String(b), 'ko'); })
-      .forEach(function (r) { if (roleOrder.indexOf(r) === -1) roleOrder.push(r); });
-    summaryEl.innerHTML = roleOrder.map(function (role) {
-      const n = counts[role] || 0;
-      const picked = role === officerRoleFilter;
-      return '<button type="button" class="off-sum' + (n ? ' on' : '') + (picked ? ' sel' : '') + '"' +
-        ' data-role="' + escapeHtml(role) + '" aria-pressed="' + (picked ? 'true' : 'false') + '"' +
-        ' title="' + escapeHtml(role + (n ? ' ' + n + '명만 보기' : ' — 아직 없음')) + '"' +
-        ' onclick="setOfficerRoleFilter(this.dataset.role)">' +
-        '<span class="role">' + escapeHtml(role) + '</span>' +
-        '<span class="n">' + n + '<small>명</small></span></button>';
-    }).join('');
-  }
-
-  let groups = officerGroupsFor(pool);
-  /* 직책 칩으로 걸러 보는 중에는 그 직책 한 묶음만 — 학생이 다른 직책도 맡았어도 이 줄은 고른 직책으로 시작한다 */
-  if (officerRoleFilter) groups = groups.filter(function (g) { return g.role === officerRoleFilter; });
-  const sumEl = document.getElementById('officer-roster-summary');
-  if (sumEl) sumEl.textContent = '임원 ' + all.length + '명' + (pool.length !== all.length ? ' · 보기 ' + pool.length + '명' : '');
-
-  const box = document.getElementById('officer-roster');
-  if (!box) return;
-  if (!groups.length) {
-    const emptyTitle = !all.length
-      ? '아직 지정된 학생 임원이 없습니다.'
-      : (officerRoleFilter ? '「' + officerRoleFilter + '」 직책인 임원이 없습니다.' : '조건에 맞는 임원이 없습니다.');
-    const emptyTip = !all.length
-      ? '[+ 임원 지정]을 눌러 회장·부회장·총무·부장 등 직책을 맡겨 주세요.'
-      : (officerRoleFilter
-        ? '직책 칩의 [전체]를 누르면 모든 임원을 볼 수 있습니다.'
-        : '학년·찾기 칸을 비우면 전체 임원을 볼 수 있습니다.');
-    box.innerHTML = '<div class="off-empty"><b>' + escapeHtml(emptyTitle) + '</b>' + escapeHtml(emptyTip) + '</div>';
-    return;
-  }
-
-  /* 한 학생이 여러 직책을 맡아도 명단에는 한 번만 — 가장 앞선 직책 자리에 놓는다 */
-  const placedAt = {};
-  groups.forEach(function (g) {
-    g.members.forEach(function (stu) { if (!placedAt[stu.id]) placedAt[stu.id] = g.role; });
-  });
-  box.innerHTML = groups.map(function (g) {
-    const rows = g.members.filter(function (stu) { return placedAt[stu.id] === g.role; });
-    if (!rows.length) return '<div class="off-group" data-role="' + escapeHtml(g.role) + '"></div>';
-    return '<div class="off-group" data-role="' + escapeHtml(g.role) + '">' +
-      rows.map(function (stu) { return officerRowHtml(stu, g.role); }).join('') +
-    '</div>';
-  }).join('');
-}
-
-/* 직책 칩을 누르면 그 직책만, [전체]면 모든 임원 */
-function setOfficerRoleFilter(role) {
-  officerRoleFilter = String(role == null ? '' : role).trim();
-  renderOfficersView();
-  const chosen = document.querySelector('#officer-summary .off-sum.sel');
-  if (chosen && chosen.scrollIntoView) {
-    try { chosen.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* 무시 */ }
-  }
-}
-
-/* ----- 직책 칩 (임원 지정 창 · 개인신상 카드가 같은 함수를 쓴다) ----- */
-function officerChipList(selected) {
-  const list = STUDENT_OFFICER_ROLES.slice();
-  normalizeOfficerRoles(selected).forEach(function (role) {
-    if (list.indexOf(role) === -1) list.push(role);
-  });
-  return list;
-}
-
-function renderOfficerChips(boxId, selected) {
-  const box = document.getElementById(boxId);
-  if (!box) return;
-  const sel = normalizeOfficerRoles(selected);
-  box.innerHTML = officerChipList(sel).map(function (role) {
-    const on = sel.indexOf(role) !== -1;
-    return '<label class="role-chip' + (on ? ' on' : '') + '" data-role="' + escapeHtml(role) + '" title="' + escapeHtml(role) + '">' +
-      '<input type="checkbox" value="' + escapeHtml(role) + '"' + (on ? ' checked' : '') +
-      ' onchange="syncOfficerChips(\'' + boxId + '\')" aria-label="' + escapeHtml(role) + '" />' +
-      '<span>' + escapeHtml(role) + '</span></label>';
-  }).join('');
-}
-
-function syncOfficerChips(boxId) {
-  const box = document.getElementById(boxId);
-  if (!box) return;
-  Array.prototype.forEach.call(box.querySelectorAll('.role-chip'), function (chip) {
-    const input = chip.querySelector('input');
-    if (input) chip.classList.toggle('on', !!input.checked);
-  });
-}
-
-function readOfficerChipSelection(boxId) {
-  const box = document.getElementById(boxId);
-  if (!box) return [];
-  const picked = Array.prototype.map.call(box.querySelectorAll('input[type=checkbox]:checked'), function (i) { return i.value; });
-  return normalizeOfficerRoles(picked);
-}
-
-/* ----- 임원 지정 창 ----- */
-function fillOfficerStudentOptions(selectedId, keyword) {
-  const sel = document.getElementById('officer-student');
-  if (!sel) return;
-  const kw = String(keyword == null ? '' : keyword).trim().toLowerCase();
-  const prev = selectedId || sel.value || '';
-  let html = '';
-  GRADE_ORDER.forEach(function (g) {
-    const matched = appState.students.filter(function (s) {
-      if (s.grade !== g) return false;
-      if (!kw) return true;
-      const hay = (s.name + ' ' + s.grade + ' ' + studentClassLabel(s) + ' ' + officerRolesLabel(s)).toLowerCase();
-      return hay.indexOf(kw) !== -1;
-    });
-    if (!matched.length) return;
-    html += '<optgroup label="' + escapeHtml(g) + '">';
-    matched.forEach(function (s) {
-      const roles = officerRolesLabel(s);
-      html += '<option value="' + s.id + '">' + escapeHtml(s.name) + ' · ' + escapeHtml(studentClassLabel(s)) +
-        (roles ? ' · ' + escapeHtml(roles) : '') + '</option>';
-    });
-    html += '</optgroup>';
-  });
-  sel.innerHTML = html;
-  if (prev && Array.prototype.some.call(sel.options, function (o) { return o.value === prev; })) sel.value = prev;
-}
-
-function openOfficerModal(studentId) {
-  officerEditStudentId = studentId ? String(studentId) : '';
-  const stu = officerEditStudentId ? appState.students.find(function (s) { return s.id === officerEditStudentId; }) : null;
-  const title = document.getElementById('officer-modal-title');
-  const sub = document.getElementById('officer-modal-sub');
-  if (title) title.textContent = stu ? '👑 임원 직책 수정' : '👑 학생 임원 지정';
-  if (sub) {
-    sub.textContent = stu
-      ? stu.name + ' 학생의 직책을 고치거나 지웁니다. 여러 개도 됩니다.'
-      : '학생을 고르고 직책을 눌러 주세요. 한 학생에게 여러 직책도 됩니다.';
-  }
-  const searchEl = document.getElementById('officer-student-search');
-  if (searchEl) searchEl.value = '';
-  fillOfficerStudentOptions(officerEditStudentId, '');
-  renderOfficerChips('officer-role-chips', stu ? officerRolesOf(stu) : []);
-  const customEl = document.getElementById('officer-custom-role');
-  if (customEl) customEl.value = '';
-  const termEl = document.getElementById('officer-term');
-  if (termEl) termEl.value = stu ? (stu.officerTerm || '') : '';
-  const noteEl = document.getElementById('officer-note');
-  if (noteEl) noteEl.value = stu ? (stu.officerNote || '') : '';
-  const rm = document.getElementById('officer-remove-btn');
-  if (rm) rm.classList.toggle('hidden', !stu || !officerRolesOf(stu).length);
-  openModal('officer-modal');
-}
-
-function closeOfficerModal() {
-  closeModal('officer-modal');
-  officerEditStudentId = '';
-}
-
-function onOfficerStudentChange() {
-  const sel = document.getElementById('officer-student');
-  const id = sel ? sel.value : '';
-  const stu = appState.students.find(function (s) { return s.id === id; }) || null;
-  officerEditStudentId = stu ? stu.id : '';
-  renderOfficerChips('officer-role-chips', stu ? officerRolesOf(stu) : []);
-  const termEl = document.getElementById('officer-term');
-  if (termEl) termEl.value = stu ? (stu.officerTerm || '') : '';
-  const noteEl = document.getElementById('officer-note');
-  if (noteEl) noteEl.value = stu ? (stu.officerNote || '') : '';
-  const rm = document.getElementById('officer-remove-btn');
-  if (rm) rm.classList.toggle('hidden', !stu || !officerRolesOf(stu).length);
-}
-
-function filterOfficerStudentOptions() {
-  const searchEl = document.getElementById('officer-student-search');
-  const sel = document.getElementById('officer-student');
-  const before = sel ? sel.value : '';
-  fillOfficerStudentOptions(officerEditStudentId, searchEl ? searchEl.value : '');
-  if (sel && sel.value !== before) onOfficerStudentChange();
-}
-
-function addOfficerCustomRole() {
-  const input = document.getElementById('officer-custom-role');
-  const box = document.getElementById('officer-role-chips');
-  if (!input || !box) return;
-  const role = String(input.value || '').trim();
-  if (!role) { showToast('직접 입력할 직책 이름을 적어 주세요.', 'warning'); return; }
-  let chip = null;
-  Array.prototype.forEach.call(box.querySelectorAll('label.role-chip'), function (c) {
-    if (c.getAttribute('data-role') === role) chip = c;
-  });
-  if (!chip) {
-    chip = document.createElement('label');
-    chip.className = 'role-chip on';
-    chip.setAttribute('data-role', role);
-    chip.setAttribute('title', role);
-    chip.innerHTML = '<input type="checkbox" value="' + escapeHtml(role) + '" checked' +
-      ' onchange="syncOfficerChips(\'officer-role-chips\')" aria-label="' + escapeHtml(role) + '" />' +
-      '<span>' + escapeHtml(role) + '</span>';
-    box.appendChild(chip);
-  } else {
-    const cb = chip.querySelector('input');
-    if (cb) cb.checked = true;
-    chip.classList.add('on');
-  }
-  input.value = '';
-  showToast('직책 "' + role + '"을(를) 넣었습니다. 아래 [저장]을 누르면 반영됩니다.');
-}
-
-/* 학생 한 명의 직책을 저장하고 화면들을 함께 새로 고친다 */
-function setStudentOfficerRoles(studentId, roles, opts) {
-  const stu = appState.students.find(function (s) { return s.id === studentId; });
-  if (!stu) return false;
-  const list = normalizeOfficerRoles(roles);
-  stu.officerRoles = list;
-  stu.officerRole = list.join(OFFICER_ROLE_SEP);
-  const o = opts || {};
-  if (o.term != null) stu.officerTerm = String(o.term).trim();
-  if (o.note != null) stu.officerNote = String(o.note).trim();
-  /* 직책이 바뀐 학생이 가려지지 않도록 칩은 [전체]로 돌려 둔다 */
-  officerRoleFilter = '';
-  saveState();
-  refreshOfficerViews();
-  return true;
-}
-
-function refreshOfficerViews() {
-  updateGlobalBadges();
-  if (currentTab === 'officers') renderOfficersView();
-  else if (currentTab === 'students') renderStudentsView();
-  else if (currentTab === 'attendance') renderAttendanceView();
-}
-
-function saveOfficerAssignment(e) {
-  if (e && e.preventDefault) e.preventDefault();
-  const sel = document.getElementById('officer-student');
-  const id = (sel && sel.value) || officerEditStudentId;
-  const stu = appState.students.find(function (s) { return s.id === id; });
-  if (!stu) { showToast('학생을 골라 주세요.', 'error'); return; }
-  const customEl = document.getElementById('officer-custom-role');
-  const custom = customEl ? String(customEl.value || '').trim() : '';
-  let roles = readOfficerChipSelection('officer-role-chips');
-  if (custom) roles = normalizeOfficerRoles(roles.concat(splitOfficerRoleText(custom)));
-  if (!roles.length) { showToast('직책을 하나 이상 눌러 주세요. (지울 때는 [직책 해제])', 'error'); return; }
-  const termEl = document.getElementById('officer-term');
-  const noteEl = document.getElementById('officer-note');
-  const name = stu.name;
-  setStudentOfficerRoles(stu.id, roles, {
-    term: termEl ? termEl.value : '',
-    note: noteEl ? noteEl.value : ''
-  });
-  closeOfficerModal();
-  showToast(name + ' 학생 · ' + roles.join(OFFICER_ROLE_SEP) + ' 으로 정했습니다.');
-}
-
-function removeOfficerAssignment() {
-  const sel = document.getElementById('officer-student');
-  const id = (sel && sel.value) || officerEditStudentId;
-  const stu = appState.students.find(function (s) { return s.id === id; });
-  if (!stu) return;
-  if (!officerRolesOf(stu).length) { showToast('해제할 직책이 없습니다.', 'warning'); return; }
-  const name = stu.name;
-  setStudentOfficerRoles(stu.id, [], { term: '', note: '' });
-  closeOfficerModal();
-  showToast(name + ' 학생의 임원 직책을 해제했습니다.');
-}
-
-function confirmRemoveOfficerRoles(studentId) {
-  const stu = appState.students.find(function (s) { return s.id === studentId; });
-  if (!stu) return;
-  const label = officerRolesLabel(stu);
-  openConfirmModal('임원 직책 해제', "'" + stu.name + "' 학생의 직책(" + label + ")을 지울까요? 개인신상 카드에서도 함께 지워집니다.", function () {
-    setStudentOfficerRoles(studentId, [], { term: '', note: '' });
-    showToast(stu.name + ' 학생의 임원 직책을 해제했습니다.');
-  });
-}
-
-/* 카톡방에 그대로 붙여넣을 임원 명단 */
-function buildOfficerShareText() {
-  const lines = [];
-  const groups = officerGroupsFor(officerStudents());
-  lines.push('👑 벧엘교회 초등부 학생 임원');
-  lines.push('');
-  lines.push(getTodayString() + ' 기준 · 임원 ' + officerStudents().length + '명');
-  if (!groups.length) {
-    lines.push('');
-    lines.push('· 아직 지정된 임원이 없습니다.');
-    return lines.join('\n');
-  }
-  groups.forEach(function (g) {
-    lines.push('');
-    lines.push('■ ' + g.role + ' (' + g.members.length + '명)');
-    g.members.forEach(function (stu) {
-      const extra = [];
-      if (stu.officerTerm) extra.push('임기 ' + stu.officerTerm);
-      if (stu.officerNote) extra.push(stu.officerNote);
-      lines.push('· ' + stu.name + ' (' + studentClassLabel(stu) + ')' + (extra.length ? ' — ' + extra.join(' · ') : ''));
-    });
-  });
-  return lines.join('\n');
-}
-
-function shareOfficerRoster() {
-  shareKakaoText(buildOfficerShareText(), '벧엘교회 초등부 학생 임원');
-}
-
-function exportOfficersCSV() {
-  const groups = officerGroupsFor(officerStudents());
-  if (!groups.length) { showToast('아직 지정된 학생 임원이 없습니다.', 'warning'); return; }
-  const rows = [['직책', '이름', '학년', '반이름', '담당선생님', '본인연락처', '보호자연락처', '임기', '메모']];
-  groups.forEach(function (g) {
-    g.members.forEach(function (stu) {
-      const cls = getClassInfo(stu.grade, stu.team);
-      rows.push([g.role, stu.name, stu.grade, classShortLabel(cls), cls.teacher || '',
-        stu.phone || '', stu.parentPhone || '', stu.officerTerm || '', stu.officerNote || '']);
-    });
-  });
-  downloadFile('\uFEFF' + rows.map(toCSVRow).join('\n'), '학생임원_명단_' + getTodayString() + '.csv', 'text/csv;charset=utf-8;');
-  showToast('학생 임원 명단을 내려받습니다.');
-}
-
 /* --------------------------- 교사 관리 (명부 · 주일 출석) --------------------------- */
 /* 역할은 한 선생님께 여러 개를 붙일 수 있다 (예: 총무 · 회계). 이 순서가 곧 우선순위다. */
 const TEACHER_ROLES = ['목사', '전도사', '부장', '총무', '서기', '회계', '찬양단', '새가족', '담임교사', '부담임', '기타'];
@@ -13595,7 +12924,7 @@ function studentAvatarTone(name) {
   return STUDENT_AVATAR_TONES[h % STUDENT_AVATAR_TONES.length];
 }
 
-/* 카드·목록·임원·검색·창 머리에 넣는 동그란 사진(없으면 이니셜) */
+/* 카드·목록·검색·창 머리에 넣는 동그란 사진(없으면 이니셜) */
 function studentAvatarHtml(stu, size, extraCls) {
   const name = stu && stu.name ? stu.name : '';
   const photo = studentPhotoOf(stu);
@@ -13977,14 +13306,13 @@ function onPhotoZoomPhotoPicked(e) {
   });
 }
 
-/* 사진을 바꾸거나 지운 뒤 카드·목록·임원·검색·창 머리를 한 번에 맞춘다 */
+/* 사진을 바꾸거나 지운 뒤 카드·목록·검색·창 머리를 한 번에 맞춘다 */
 function refreshStudentPhotoSurfaces(stu) {
   if (stu && currentEditingStudentId === stu.id) {
     pendingStudentPhoto = null;
     refreshStudentPhotoField();
   }
   renderStudentsView();
-  if (currentTab === 'officers') renderOfficersView();
   const panel = document.getElementById('global-search-panel');
   if (panel && !panel.classList.contains('hidden')) renderGlobalSearchPanel();
 }
@@ -14087,15 +13415,10 @@ function openNewStudentModal() {
   document.getElementById('edit-stu-school').value = '';
   document.getElementById('edit-stu-address').value = '';
   document.getElementById('edit-stu-memo').value = '';
-  document.getElementById('edit-stu-officer-term').value = '';
-  document.getElementById('edit-stu-officer-note').value = '';
-  renderOfficerChips('edit-stu-officer-chips', []);
   pendingStudentPhoto = null;
   refreshStudentPhotoField();
   const headAvNew = document.getElementById('modal-stu-avatar');
   if (headAvNew) headAvNew.classList.add('hidden');
-  const offHeadNew = document.getElementById('modal-stu-officer');
-  if (offHeadNew) { offHeadNew.textContent = ''; offHeadNew.classList.add('hidden'); }
 
   const contactStripNew = document.getElementById('stu-contact-strip');
   if (contactStripNew) { contactStripNew.innerHTML = ''; contactStripNew.classList.add('hidden'); }
@@ -14135,21 +13458,12 @@ function openStudentDetailModal(studentId, initialSubtab) {
   document.getElementById('edit-stu-school').value = stu.school || '';
   document.getElementById('edit-stu-address').value = stu.address || '';
   document.getElementById('edit-stu-memo').value = stu.memo || '';
-  document.getElementById('edit-stu-officer-term').value = stu.officerTerm || '';
-  document.getElementById('edit-stu-officer-note').value = stu.officerNote || '';
-  renderOfficerChips('edit-stu-officer-chips', officerRolesOf(stu));
   pendingStudentPhoto = null;
   refreshStudentPhotoField();
   const headAv = document.getElementById('modal-stu-avatar');
   if (headAv) {
     headAv.classList.remove('hidden');
     paintStudentAvatar(headAv, stu.name, studentPhotoOf(stu), 'lg', studentPhotoZoomInfo(stu));
-  }
-  const offHead = document.getElementById('modal-stu-officer');
-  if (offHead) {
-    const offRoles = officerRolesOf(stu);
-    offHead.textContent = offRoles.length ? '👑 ' + offRoles.join(OFFICER_ROLE_SEP) : '';
-    offHead.classList.toggle('hidden', !offRoles.length);
   }
   renderStudentContactStrip(stu);
   renderProfileContactActions(stu);
@@ -14293,7 +13607,8 @@ function renderModalAttendanceSection(studentId) {
 
   const extraBox = document.getElementById('modal-quick-extra');
   if (extraBox) {
-    extraBox.innerHTML = quickOfferingBtnHtml(studentId, dateStr) + quickEvangelismBtnHtml(studentId, dateStr);
+    extraBox.innerHTML = talentQuickBtnHtml(studentId) + quickOfferingBtnHtml(studentId, dateStr) +
+      quickEvangelismBtnHtml(studentId, dateStr);
   }
 
   const box = document.getElementById('modal-attendance-history');
@@ -14346,12 +13661,8 @@ function saveStudentProfile(e) {
     parentPhone: formatPhoneInput(document.getElementById('edit-stu-parent').value),
     school: document.getElementById('edit-stu-school').value.trim(),
     address: document.getElementById('edit-stu-address').value.trim(),
-    memo: document.getElementById('edit-stu-memo').value.trim(),
-    officerRoles: readOfficerChipSelection('edit-stu-officer-chips'),
-    officerTerm: document.getElementById('edit-stu-officer-term').value.trim(),
-    officerNote: document.getElementById('edit-stu-officer-note').value.trim()
+    memo: document.getElementById('edit-stu-memo').value.trim()
   };
-  payload.officerRole = payload.officerRoles.join(OFFICER_ROLE_SEP);
   if (!payload.name) { showToast('이름을 입력해 주세요.', 'error'); return; }
   if (!payload.team) { showToast('소속 반을 골라 주세요.', 'error'); return; }
   if (pendingStudentPhoto) payload.photo = pendingStudentPhoto;
@@ -14376,7 +13687,6 @@ function saveStudentProfile(e) {
   closeStudentDetailModal();
   renderAttendanceView();
   renderStudentsView();
-  if (currentTab === 'officers') renderOfficersView();
 }
 
 function deleteCurrentStudent() {
@@ -14698,7 +14008,7 @@ function splitPhoneText(raw) {
 }
 
 /* 📞 전화걸기 · 💬 문자 버튼 한 벌 (compact = 목록·카드용 짧은 이름,
-   'mini-all' = 짧은 이름이면서 문자 버튼까지 — 임원 명단처럼 좁은 줄에 쓴다) */
+   'mini-all' = 짧은 이름이면서 문자 버튼까지 — 좁은 줄에 쓴다) */
 function contactButtonsHtml(digits, compact) {
   const d = String(digits || '').trim();
   if (!d) return '';
@@ -16775,14 +16085,13 @@ function exportDailyAttendanceCSV() {
 }
 
 function exportStudentRosterCSV() {
-  const rows = [['학년', '반이름', '담당선생님', '성별', '출석 구분', '이름', '생년월일', '본인연락처', '보호자연락처', '학교/반', '주소', '특이사항/기도제목', '임원직책', '임기', '주일출석횟수', '주일결석횟수', '심방횟수', '출석인정횟수']];
+  const rows = [['학년', '반이름', '담당선생님', '성별', '출석 구분', '이름', '생년월일', '본인연락처', '보호자연락처', '학교/반', '주소', '특이사항/기도제목', '주일출석횟수', '주일결석횟수', '심방횟수', '출석인정횟수']];
   appState.students.forEach(function (s) {
     const stats = getStudentSundayAttendanceSummary(s.id);
     const cls = getClassInfo(s.grade, s.team);
     const visCount = appState.visitations.filter(function (v) { return v.studentId === s.id; }).length;
     rows.push([s.grade, classShortLabel(cls), cls.teacher || '', s.gender, levelLabel(s.level), s.name, s.birth || '',
       s.phone || '', s.parentPhone || '', s.school || '', s.address || '', s.memo || '',
-      officerRolesLabel(s), s.officerTerm || '',
       stats.present, stats.absent, visCount, attendedCountOf(stats)]);
   });
   downloadFile('\uFEFF' + rows.map(toCSVRow).join('\n'), '개인신상카드_명부_' + getTodayString() + '.csv', 'text/csv;charset=utf-8;');
@@ -16863,7 +16172,6 @@ function importFullJSON(event) {
       renderEventsView();
       renderAnnouncementsView();
       renderMeetingsView();
-      renderOfficersView();
       renderBulletinsView();
       renderOfferingsView();
       renderLedgerView();
@@ -16887,7 +16195,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-17 22:50';
+const APP_BUILD = '2026-12-18 05:10';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -17978,7 +17286,6 @@ function openResetConfirmModal() {
     renderEventsView();
     renderAnnouncementsView();
     renderMeetingsView();
-    renderOfficersView();
     renderBulletinsView();
     showToast('처음 상태(8개 반 + 새가족반 · 학생 0명)로 되돌렸습니다.');
   });
@@ -19423,7 +18730,7 @@ const LEDGER_KINDS = ['예산청구', '지출', '기타수입'];
 const LEDGER_KIND_LABEL = { '예산청구': '예산 청구', '지출': '지출', '기타수입': '기타 수입' };
 function ledgerKindLabel(kind) { return LEDGER_KIND_LABEL[kind] || '지출'; }
 function ledgerIsIncome(rec) { return !!rec && rec.kind !== '지출'; }
-const LEDGER_CATS = ['간식·식비', '행사비', '선교·구제', '비품·교재', '교사·사역비', '임원 활동비', '부서지원금', '기타'];
+const LEDGER_CATS = ['간식·식비', '행사비', '선교·구제', '비품·교재', '교사·사역비', '활동비', '부서지원금', '기타'];
 /* 우리 교회 주보의 실제 예배 순서 그대로 8가지 */
 const DUTY_ROLES = ['경배와 찬양', '대표기도', '예물봉헌', '봉헌기도', '말씀', '결단 찬양', '축도', '광고'];
 const DUTY_FIELDS = [
@@ -20068,7 +19375,7 @@ const BUDGET_PLAN_PRESETS = [
   { cat: '선교·구제', memo: '선교 헌금 · 구제비' },
   { cat: '비품·교재', memo: '교재·비품 구입' },
   { cat: '교사·사역비', memo: '교사 간담회·사역 지원' },
-  { cat: '임원 활동비', memo: '임원 활동 지원' },
+  { cat: '활동비', memo: '활동 지원' },
   { cat: '예비비·기타', memo: '예상치 못한 지출' }
 ];
 /* 계획 항목 이름 → 장부 구분 이름 (같은 돈을 두 번 세지 않게 한 구분씩만 잇는다) */
@@ -20758,7 +20065,6 @@ function dutyNamePool() {
   const names = [];
   const push = function (n) { const v = String(n || '').trim(); if (v && names.indexOf(v) === -1) names.push(v); };
   (appState.teachers || []).forEach(function (t) { push(t.name); });
-  officerStudents().forEach(function (s) { push(s.name); });
   (appState.students || []).forEach(function (s) { push(s.name); });
   return names;
 }
@@ -20938,7 +20244,7 @@ function copyDutyFromPrevSunday() {
   if (memoEl) memoEl.value = prev.memo || '';
   showToast('지난주(' + formatDateObj(dt) + ') 당번을 그대로 채웠습니다. 저장을 눌러 주세요.');
 }
-/* 빈 칸만 교사·임원·학생 명단 순번으로 채운다 */
+/* 빈 칸만 교사·학생 명단 순번으로 채운다 */
 function autoFillDutyRotation() {
   const pool = dutyNamePool();
   if (!pool.length) { showToast('교사·학생 명단이 비어 있어 순번을 만들 수 없습니다.', 'warning'); return; }
@@ -22205,7 +21511,6 @@ function refreshAfterUndo() {
     renderEventsView();
     renderAnnouncementsView();
     renderMeetingsView();
-    renderOfficersView();
     renderBulletinsView();
     renderOfferingsView();
     renderLedgerView();
@@ -22352,7 +21657,7 @@ function renderQuickProfile() {
         qpInputHtml(s, 'birth', '생일', '080512', 'numeric') +
         qpInputHtml(s, 'phone', '학생 연락처', '010-1234-5678', 'tel') +
         qpInputHtml(s, 'parentPhone', '보호자 연락처', '010-1234-5678 (어머니)', 'tel') +
-        qpInputHtml(s, 'school', '학교', 'OO고 4학년 2반', 'text') +
+        qpInputHtml(s, 'school', '학교', 'OO초등학교 4학년 2반', 'text') +
       '</div>' +
     '</div>';
   }).join('');
@@ -22421,7 +21726,6 @@ function saveQuickProfile() {
   renderStudentsView();
   renderAttendanceView();
   renderBirthdayPanels();
-  if (currentTab === 'officers') renderOfficersView();
   showToast(changedStudents + '명의 신상카드를 저장했습니다. (바뀐 칸 ' + changedFields + '개)');
 }
 
@@ -22501,7 +21805,7 @@ const SIMPLE_MODE_KEY = 'bethel_elementary_simple_mode'; /* 옛 기기 호환 */
 const SIMPLE_TABS = ['attendance', 'visitation', 'students', 'talent', 'events', 'bulletins'];
 const SIMPLE_TAB_LABELS = { attendance: '✅ 출석', visitation: '🙏 심방', students: '👤 신상',
   events: '📅 행사', bulletins: '📰 주보' };
-const FULL_ONLY_TABS = ['officers', 'teachers', 'meetings', 'announcements', 'offerings',
+const FULL_ONLY_TABS = ['teachers', 'meetings', 'announcements', 'offerings',
   'ledger', 'duty', 'report', 'export'];
 
 function readAdminMode() {
@@ -23716,7 +23020,6 @@ var BethelSync = (function () {
       else if (t === 'students') { populateTeamFilterSelect('stu'); renderStudentsView(); }
       else if (t === 'teachers') { populateTeacherClassFilter(); renderTeachersView(); }
       else if (t === 'bulletins') renderBulletinsView();
-      else if (t === 'officers') renderOfficersView();
       else if (t === 'visitation') renderVisitationView();
       else if (t === 'events') renderEventsView();
       else if (t === 'announcements') renderAnnouncementsView();
