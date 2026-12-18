@@ -18200,7 +18200,8 @@ function deviceGateShouldShow() {
   if (deviceApprovedLocally()) return false;                /* 이 폰은 이미 승인을 받았다 */
   if (deviceSeenBefore !== false) return false;             /* 쓰던 폰·모르는 상태는 그대로 통과 */
   if (!deviceApprovalRequired()) return false;              /* 승인제를 꺼 두었다 */
-  if (!(appState && Array.isArray(appState.teachers) && appState.teachers.length)) return false;  /* 교사 0명 새 부서는 막지 않는다 */
+  /* 초등부는 새 폰이면 서버 자료를 받기 전이라 appState.teachers 가 늘 0명이다.
+     '교사 0명 새 부서는 막지 않는다' 규칙은 서버에서 교사 수를 확인한 refreshDeviceGate 에서 지킨다. */
   return true;
 }
 
@@ -18320,12 +18321,17 @@ function refreshDeviceGate(initial) {
   const id = ensureDeviceId();
   return Promise.all([
     deviceDb('/settings.json').catch(function () { return undefined; }),
-    deviceDb('/deviceApprovals/' + encodeURIComponent(id) + '.json').catch(function () { return undefined; })
+    deviceDb('/deviceApprovals/' + encodeURIComponent(id) + '.json').catch(function () { return undefined; }),
+    deviceDb('/teachers.json').catch(function () { return undefined; })
   ]).then(function (res) {
     if (devicePassed) return;
     const remoteSettings = res[0];
     const remoteMine = res[1];
-    const offline = (remoteSettings === undefined && remoteMine === undefined);
+    const remoteTeachers = res[2];
+    const offline = (remoteSettings === undefined && remoteMine === undefined && remoteTeachers === undefined);
+    const hasLocalTeachers = !!(appState && Array.isArray(appState.teachers) && appState.teachers.length);
+    const hasRemoteTeachers = Array.isArray(remoteTeachers) ? remoteTeachers.length > 0
+      : (remoteTeachers && typeof remoteTeachers === 'object' ? Object.keys(remoteTeachers).length > 0 : false);
     if (remoteSettings && typeof remoteSettings === 'object' && typeof remoteSettings.requireDeviceApproval === 'boolean') {
       settingsOf().requireDeviceApproval = remoteSettings.requireDeviceApproval;
     }
@@ -18333,6 +18339,9 @@ function refreshDeviceGate(initial) {
     if (mine) deviceApprovalsOf()[id] = mine;
     else delete deviceApprovalsOf()[id];
     if (!deviceApprovalRequired()) { passDeviceGate('새 기기 승인제가 꺼져 있어 바로 들어갑니다.'); return; }
+    /* 초등부 — 서버에 교사가 한 명도 없는 새 부서는 막지 않는다(첫 관리자가 잠기지 않게).
+       ?device=on 미리 보기에서는 이 규칙을 건너뛴다. */
+    if (!deviceGateForced() && !hasLocalTeachers && !hasRemoteTeachers) { passDeviceGate('선생님이 아직 등록되지 않은 새 부서라 승인 없이 들어갑니다.'); return; }
     if (mine && mine.status === 'approved') { acceptDeviceApproval(mine); return; }
     if (mine && mine.status === 'blocked') { setDeviceGateStatus('blocked', mine); return; }
     if (mine && mine.status === 'pending') { deviceRequestRecord = mine; setDeviceGateStatus('waiting', mine); return; }
