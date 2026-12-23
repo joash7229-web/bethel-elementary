@@ -4371,6 +4371,9 @@ body.large-font #pq-chat .ic{font-size:24px}
 body.simple-mode #mast-tool-row{display:none!important}
 body.simple-mode #week-events-strip{display:none!important}
 body.simple-mode #att-pastor-comments{display:none!important}
+/* 💬 전체 교사 방 바 표시·숨김 — 관리·설정 › 🧩 탭 등록·복원 › 💬 전체 교사 방 (2026-12-23) */
+body.chatbar-hidden #att-pastor-comments{display:none!important}
+body.chatbar-hidden #chat-shortcuts{display:none!important}
 body.simple-mode #att-sort-bar{display:none!important}
 body.simple-mode #att-mybar{margin-top:0}
 body.simple-mode .tab{font-size:15.5px;min-height:56px;padding:12px 4px}
@@ -5703,6 +5706,39 @@ body.admin-mode .tabs-inner .tab.grp-hidden,
 body.admin-mode .tabs-inner .tab.ct-hidden{display:none !important}
 body.admin-mode .tabs-inner .subtab-action.set-hidden{display:none !important}
 
+/* ==========================================================================
+   ➕ 2026-12-23 (흥국 님 "교사모드 는 이렇게") — 교사모드 사용자 정의 탭을 4탭 아래 '전체 폭 슬림 바'로
+   · 교사모드 핵심 4탭(출석·심방·신상·한번에 보기)은 그대로 한 줄 4등분
+   · 사용자 정의 탭(.ct-tabs-row 안)은 4탭 아래 별도 줄 — 높이 39px(큰 글씨 44px) 슬림 바,
+     가로 배치 [아이콘 + 전체 이름 ......... ›], 바로 아래 📖 생명의 삶(새나) 슬림 바와 같은 결
+   · 1개면 가로 100% 전체 폭 · 2개면 50/50 · 3개 이상이면 줄바꿈되는 칩 줄(data-ct-count)
+   · 관리자모드에서는 기존처럼 슬림 칩으로 나란히(ct-tabs-row 없음 · ct-go 숨김)
+   ========================================================================== */
+.tab.tab-custom .ct-go{display:none}
+body.simple-mode .tabs-inner .ct-tabs-row{grid-column:1 / -1 !important;display:flex;flex-wrap:wrap;gap:5px !important;min-width:0 !important;width:100%}
+body.simple-mode .tabs-inner .ct-tabs-row[data-ct-count="1"] .tab.tab-custom{flex:1 1 100% !important}
+body.simple-mode .tabs-inner .ct-tabs-row[data-ct-count="2"] .tab.tab-custom{flex:1 1 calc(50% - 3px) !important}
+body.simple-mode .tabs-inner .ct-tabs-row[data-ct-count="many"] .tab.tab-custom{flex:0 1 auto !important;max-width:100% !important}
+body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom{
+  flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:6px !important;
+  min-height:39px !important;margin:0 !important;padding:4px 12px !important;
+  font-size:14px !important;font-weight:800 !important;line-height:1.2 !important;letter-spacing:-.02em !important;text-align:left !important;
+  border-width:1.5px !important;border-radius:12px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85) !important;
+  background:linear-gradient(180deg,#ffffff 0%,#ecfdf5 100%) !important;color:#0f5132 !important;border-color:#9adcb4 !important;
+}
+body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ic{font-size:16px !important;line-height:1 !important;margin:0 !important;flex:0 0 auto !important}
+body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ct-lb{flex:1 1 auto !important;min-width:0 !important;max-width:100% !important;font-size:inherit !important;font-weight:inherit !important;letter-spacing:inherit !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}
+body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ct-go{display:inline-block !important;flex:0 0 auto !important;margin-left:auto !important;font-size:18px !important;font-weight:900 !important;line-height:1 !important;color:#15803d !important}
+body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom.ct-hidden{display:none !important}
+body.large-font.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom{min-height:44px !important;font-size:16px !important;padding:5px 13px !important}
+body.large-font.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ic{font-size:18px !important}
+@media (max-width:401px){
+  body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom{font-size:13.5px !important;padding:4px 10px !important;min-height:38px !important;letter-spacing:-.03em !important}
+  body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ic{font-size:15px !important}
+  body.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom .ct-go{font-size:16px !important}
+  body.large-font.simple-mode .tabs-inner .ct-tabs-row .tab.tab-custom{font-size:15px !important;min-height:42px !important}
+}
+
 /* ===== ⚙️ 2026-12-23 링크 수정 — 인스타·네이버 카페·카카오톡 연결 주소 팝업 ===== */
 .ql-edit-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:8px 12px;border:1.5px solid #0f766e;border-radius:12px;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);-webkit-tap-highlight-color:transparent}
 .ql-edit-btn:active{transform:scale(.98)}
@@ -5737,6 +5773,74 @@ body.large-font .tm-dept-cta .tm-cta-sub{font-size:14px}
 body.large-font .ql-lbl{font-size:16.5px}
 body.large-font .ql-row .input{font-size:18px;min-height:50px}
 body.large-font .ql-hint{font-size:13px}
+
+/* ==========================================================================
+   📖✨ 2026-12-23 (흥국 님 "생명의 삶 이 잘보이게") — 생명의 삶(새나) 바·버튼을 진한 에메랄드로 선명하게
+   · 교사모드 슬림 바 #teacher-life-bar — 진한 초록 그라데이션(#059669→#047857) + 흰 굵은 글씨 15px(900)
+     + 오른쪽 [오늘의 QT ›] 흰색 알약(글씨 #065f46 · 900) · 높이는 그대로 슬림(40~44px)
+   · 관리자모드 #admin-life-tab · #btn-life-link · #aq-life · #pq-life · #chat-link-life 도 같은 진한 결
+   ========================================================================== */
+#teacher-life-bar{
+  background:linear-gradient(90deg,#059669 0%,#047857 100%) !important;
+  border:1.5px solid #065f46 !important;
+  color:#ffffff !important;
+  font-size:15px !important;
+  font-weight:900 !important;
+  letter-spacing:-.02em !important;
+  box-shadow:0 3px 10px -4px rgba(6,95,70,.6),inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+#teacher-life-bar:active{filter:brightness(.94) !important;}
+#teacher-life-bar .tlb-ic{font-size:17px !important;}
+#teacher-life-bar .tlb-main{color:#ffffff !important;font-weight:900 !important;text-shadow:0 1px 1px rgba(0,0,0,.14);}
+#teacher-life-bar .tlb-go{
+  background:#ffffff !important;
+  color:#065f46 !important;
+  border:1px solid #d1fae5 !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  padding:3px 11px !important;
+  box-shadow:0 1px 2px rgba(6,95,70,.28) !important;
+}
+body.large-font #teacher-life-bar{font-size:16px !important;min-height:44px !important;}
+body.large-font #teacher-life-bar .tlb-go{font-size:13px !important;padding:3px 12px !important;}
+@media (max-width:401px){
+  #teacher-life-bar{font-size:14px !important;padding:6px 10px !important;gap:6px !important;}
+  #teacher-life-bar .tlb-go{font-size:11.5px !important;padding:2px 9px !important;}
+  body.large-font #teacher-life-bar{font-size:15.5px !important;}
+}
+/* 관리자모드 ① [⛪ 한눈에] 탭 줄의 [📖 생명의 삶(새나)] — 진한 에메랄드 알약 + 흰 글씨 */
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{
+  color:#ffffff !important;
+  background:linear-gradient(90deg,#059669 0%,#047857 100%) !important;
+  border:1.5px solid #065f46 !important;
+  font-weight:900 !important;
+  box-shadow:0 2px 6px -2px rgba(6,95,70,.55) !important;
+}
+/* 관리자모드 ② 상단 툴줄 [📖 생명의 삶(새나)] */
+.mast-tool-row .btn.btn-life-link{
+  background:linear-gradient(90deg,#059669 0%,#047857 100%) !important;
+  border:1.5px solid #065f46 !important;
+  color:#ffffff !important;
+  font-weight:900 !important;
+  box-shadow:0 2px 6px -2px rgba(6,95,70,.5) !important;
+}
+.mast-tool-row .btn.btn-life-link:active{box-shadow:0 1px 3px -1px rgba(6,95,70,.5) !important;}
+/* 한눈에 · 한번에 보기의 큰 [📖 생명의 삶(새나)] 카드 (#aq-life · #pq-life) */
+#pq-life,#aq-life{
+  background:linear-gradient(90deg,#059669 0%,#047857 100%) !important;
+  border-color:#065f46 !important;
+  color:#ffffff !important;
+  box-shadow:0 6px 16px -10px rgba(6,95,70,.7),inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+#pq-life b,#aq-life b{color:#ffffff !important;}
+#pq-life .life-go{background:#ffffff !important;color:#065f46 !important;box-shadow:0 1px 2px rgba(6,95,70,.28);}
+/* 출석 화면 위 교사 자주 쓰는 바로가기의 [📖 생명의 삶(새나)] */
+.btn-chat-shortcut.life{
+  background:linear-gradient(90deg,#059669 0%,#047857 100%) !important;
+  border-color:#065f46 !important;
+  color:#ffffff !important;
+}
+.btn-chat-shortcut.life .cs-sub{color:#d1fae5 !important;opacity:1 !important;}
 /* ===== 🪙 달란트 — 지급·사용·현황 (초등부 전용) ===== */
 .talent-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .talent-stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
@@ -5834,6 +5938,11 @@ body.large-font.simple-mode .tabs-inner #nav-tab-talent .ic{font-size:17px !impo
   .sorter-lbl{font-size:11px !important}
   .sorter-chip,body.simple-mode .sorter-chip,body.large-font .sorter-chip{min-height:32px !important;padding:5px 7px !important;font-size:11.5px !important;letter-spacing:-.02em !important}
 }
+
+/* ===== 🚫 초등부 — 생명의 삶(새나) 바·버튼 숨김 (2026-12-23 흥국 님 '초등 생명의 삶 필요 없어') ===== */
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab,
+#teacher-life-bar-wrap,#teacher-life-bar,#admin-life-tab,#btn-life-link,
+#pq-life,#aq-life,#chat-link-life,#ql-life-row{display:none !important}
 </style>
 </head>
 <body>
@@ -7913,7 +8022,7 @@ body.large-font.simple-mode .tabs-inner #nav-tab-talent .ic{font-size:17px !impo
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">처음 상태(빈 명단)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:00</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:45</p>
       </div>
 
     </div>
@@ -9531,7 +9640,7 @@ body.large-font.simple-mode .tabs-inner #nav-tab-talent .ic{font-size:17px !impo
     <div class="modal-head">
       <div>
         <h3>⚙️ 링크 수정</h3>
-        <p>한번에 보기 맨 위의 📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 버튼이 열 주소입니다. 저장하면 함께 쓰는 모든 선생님 화면에 바로 반영됩니다.</p>
+        <p>한번에 보기 맨 위의 📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 · 📖 생명의 삶(QT) 버튼이 열 주소입니다. 저장하면 함께 쓰는 모든 선생님 화면에 바로 반영됩니다.</p>
       </div>
       <button type="button" class="modal-close" onclick="closeModal('quick-links-modal')" aria-label="닫기">✕</button>
     </div>
@@ -9564,6 +9673,16 @@ body.large-font.simple-mode .tabs-inner #nav-tab-talent .ic{font-size:17px !impo
           <button type="button" class="btn btn-primary" id="ql-kakao-save" onclick="saveQuickLink('kakao')">💾 저장</button>
           <button type="button" class="btn btn-outline" id="ql-kakao-clear" onclick="clearQuickLink('kakao')">🧹 비우기</button>
           <a class="btn btn-soft-brass ql-open" id="ql-kakao-open" href="#" target="_blank" rel="noopener noreferrer" onclick="return testOpenQuickLink('kakao')">🔗 열어보기</a>
+        </div>
+      </div>
+      <div class="ql-row" id="ql-life-row">
+        <label class="ql-lbl" for="ql-life-input">📖 생명의 삶(QT) 주소</label>
+        <input type="text" id="ql-life-input" class="input" maxlength="500" autocomplete="off" placeholder="https://... 오늘의 QT 주소" oninput="refreshQuickLinksPreview()" />
+        <p class="ql-hint" id="ql-life-hint"></p>
+        <div class="ql-acts">
+          <button type="button" class="btn btn-primary" id="ql-life-save" onclick="saveQuickLink('life')">💾 저장</button>
+          <button type="button" class="btn btn-outline" id="ql-life-clear" onclick="clearQuickLink('life')">🧹 비우기</button>
+          <a class="btn btn-soft-brass ql-open" id="ql-life-open" href="#" target="_blank" rel="noopener noreferrer" onclick="return testOpenQuickLink('life')">🔗 열어보기</a>
         </div>
       </div>
       <p class="ql-msg" id="ql-msg" role="alert"></p>
@@ -10319,7 +10438,13 @@ const SETTINGS_TAB_ITEMS = [
    · 출석·심방·신상(교사모드 탭과 같은 ID)과 🧩 탭 등록·복원(tabmanage)은 항상 고정(locked).
    · hiddenTabs 는 한 배열이라 교사모드 탭(pastor 등)과 같은 ID 는 양쪽이 함께 꺼지고 켜진다. */
 const SETTINGS_SUBTAB_ITEMS = [
-  { key: 'pastor', group: 'overview', ic: '⛪', name: '한번에 보기', desc: '교사모드 탭과 함께 바뀜 · 전체 현황·교사 빠른 실행' },
+  /* ⛪ 한번에 보기 — 2026-12-23 흥국 님 "두개 있네" → "빼" : 교사모드 탭 쪽 스위치(SETTINGS_TAB_ITEMS) 하나만 남기고
+     관리자모드 큰 묶음 [한눈에] 아래 중복 행은 뺐다(같은 hiddenTabs 'pastor' 키로 함께 움직인다). */
+  /* 💬 전체 교사 방 — 화면 맨 위 '전체 교사 방 (대화 열기)' 바 표시·숨김
+     (2026-12-23 흥국 님 "교사들 방 바로가기 체크는 안보여" → "탭 등록·복원에 켜고 끄기 체크 추가")
+     끄면 출석 화면 맨 위 막대(#att-pastor-comments)와 교사방 바로가기 배너(#chat-shortcuts)를 숨긴다.
+     대화 자료(pastorComments 등)는 건드리지 않는다. */
+  { key: 'chatBar', group: 'overview', ic: '💬', name: '전체 교사 방', desc: '화면 맨 위 전체 교사 방(대화 열기) 바 표시·숨김 · 대화 자료는 그대로' },
   /* 💬 교사방(chat)은 2026-12-23 흥국 님 "그럼 교사방은 필요 없을듯 뭘 할것이 없네" —
      앱 기본 숨김 메뉴이고 실제 대화는 카카오톡 오픈채팅방에서 하므로 탭 등록·복원 목록에서 뺀다.
      (messages/chat 자료와 화면 코드는 그대로 둔다) */
@@ -10373,6 +10498,10 @@ function settingsSubTabItemsOf(groupId) {
     for (let i = 0; i < SETTINGS_SUBTAB_ITEMS.length; i++) {
       if (SETTINGS_SUBTAB_ITEMS[i].key === id && SETTINGS_SUBTAB_ITEMS[i].group === gid) { out.push(SETTINGS_SUBTAB_ITEMS[i]); return; }
     }
+  });
+  /* 탭이 아닌 '화면 요소' 설정(예: 💬 전체 교사 방 바)은 묶음의 작은 탭 목록 끝에 붙인다 */
+  SETTINGS_SUBTAB_ITEMS.forEach(function (it) {
+    if (it.group === gid && out.indexOf(it) === -1) out.push(it);
   });
   return out;
 }
@@ -10694,8 +10823,13 @@ function applyTabOrder() {
       if (btn && btn.parentNode === inner) inner.appendChild(btn);
     });
   }
-  /* ➕ 탭 등록·복원 — 사용자 정의 탭은 늘 맨 뒤에 둔다(위쪽 핵심 탭 순서는 그대로) */
-  Array.prototype.forEach.call(inner.querySelectorAll('.tab.tab-custom'), function (el) { inner.appendChild(el); });
+  /* ➕ 탭 등록·복원 — 사용자 정의 탭은 늘 맨 뒤에 둔다(위쪽 핵심 탭 순서는 그대로)
+     교사모드에서는 4탭 아래 슬림 바 줄(.ct-tabs-row) 안으로, 관리자모드에서는 탭 줄 맨 뒤로 */
+  const ctRow = inner.querySelector('.ct-tabs-row');
+  const _ctAdmin = adminModeOn();
+  Array.prototype.forEach.call(inner.querySelectorAll('.tab.tab-custom'), function (el) {
+    if (ctRow && !_ctAdmin) ctRow.appendChild(el); else inner.appendChild(el);
+  });
   try { applyAdminGroup(); } catch (e) { /* 무시 */ }
 }
 
@@ -11384,7 +11518,7 @@ function createInitialAnnouncements() {
 }
 
 /* ------------------------------ 상태 ------------------------------ */
-let appState = { deptName: DEFAULT_DEPT_NAME, hiddenTabs: [], classes: [], students: [], attendance: {}, visitations: [], teacherVisitations: [], events: [], announcements: [], notice: null, teachers: [], teacherAttendance: {}, meetings: [], offerings: [], evangelism: [], bulletins: [], ledger: [], duty: [], budgets: {}, budgetPlans: {}, carryovers: {}, reportNotes: {}, deletedEvents: [], classNotes: [], lastTeacherName: '', security: normalizeSecurity(null), mediaGallery: [], instaProfile: '', cafeUrl: '', prayerRequests: [] };
+let appState = { deptName: DEFAULT_DEPT_NAME, hiddenTabs: [], classes: [], students: [], attendance: {}, visitations: [], teacherVisitations: [], events: [], announcements: [], notice: null, teachers: [], teacherAttendance: {}, meetings: [], offerings: [], evangelism: [], bulletins: [], ledger: [], duty: [], budgets: {}, budgetPlans: {}, carryovers: {}, reportNotes: {}, deletedEvents: [], classNotes: [], lastTeacherName: '', security: normalizeSecurity(null), mediaGallery: [], instaProfile: '', cafeUrl: '', lifeUrl: '', prayerRequests: [] };
 let currentTab = 'attendance';
 let studentViewMode = 'grid';
 let currentEditingStudentId = null;
@@ -12024,6 +12158,7 @@ function loadState() {
           mediaGallery: normalizeMediaGallery(parsed.mediaGallery),
           instaProfile: normalizeInstaProfile(parsed.instaProfile),
           cafeUrl: normalizeCafeUrl(parsed.cafeUrl),
+          lifeUrl: normalizeLifeUrl(parsed.lifeUrl),
           prayerRequests: normalizePrayerRequests(parsed.prayerRequests),
           deletedEvents: deletedEvents,
           lastTeacherName: parsed.lastTeacherName || '',
@@ -12070,6 +12205,7 @@ function loadState() {
     mediaGallery: [],
     instaProfile: '',
     cafeUrl: '',
+    lifeUrl: '',
     prayerRequests: [],
     deletedEvents: freshDeleted,
     lastTeacherName: '',
@@ -26235,7 +26371,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-23 11:00';
+const APP_BUILD = '2026-12-23 11:45';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -27786,6 +27922,8 @@ function ensureStateExtras() {
   appState.cafeUrl = normalizeCafeUrl(appState.cafeUrl);
   /* ⚙️ 링크 수정 — 카카오톡 채팅방 주소(인스타·카페와 함께 Firebase 실시간 공유) */
   appState.kakaoRoomUrl = normalizeKakaoRoomUrl(appState.kakaoRoomUrl);
+  /* 📖 생명의 삶(QT) 주소 — ⚙️ 링크 수정 4번째 칸 · 비어 있으면 기본 주소 */
+  appState.lifeUrl = normalizeLifeUrl(appState.lifeUrl);
   appState.prayerRequests = normalizePrayerRequests(appState.prayerRequests);
   appState.classNotes = normalizeClassNotes(appState.classNotes);
 }
@@ -35612,6 +35750,11 @@ function applySettingsHiddenTabs() {
     btn.classList.toggle('set-hidden', hide);
     if (hide) btn.setAttribute('aria-hidden', 'true'); else btn.removeAttribute('aria-hidden');
   });
+  /* 💬 전체 교사 방(대화 열기) 바 — 꺼 두면 출석 화면 맨 위 막대(#att-pastor-comments)와
+     교사방 바로가기 배너(#chat-shortcuts)를 실제로 숨긴다. 대화 자료는 그대로 남는다. */
+  try {
+    document.body.classList.toggle('chatbar-hidden', hidden.indexOf('chatBar') !== -1);
+  } catch (e) { /* 무시 */ }
   /* ➕ 탭 등록·복원 — 사용자 정의 탭을 지금 모드에 맞게 탭 줄에 다시 그린다 */
   try { applyCustomTabs(); } catch (e) { /* 무시 */ }
   try { enforceVisibleCurrentTab(); } catch (e) { /* 무시 */ }
@@ -35874,6 +36017,12 @@ function toggleSettingsTab(key) {
   const cur = settingsHiddenTabs();
   const isHidden = cur.indexOf(item.key) !== -1;
   const next = isHidden ? cur.filter(function (k) { return k !== item.key; }) : cur.concat([item.key]);
+  if (item.key === 'chatBar') {
+    saveSettingsHiddenTabs(next, isHidden
+      ? '🙌 "전체 교사 방" 바를 다시 보이게 했습니다.'
+      : '🙈 "전체 교사 방(대화 열기)" 바를 숨겼습니다. 대화 자료는 그대로 남아 있습니다.');
+    return;
+  }
   saveSettingsHiddenTabs(next, isHidden
     ? '🙌 "' + item.name + '" 탭을 다시 보이게 했습니다.'
     : '🙈 "' + item.name + '" 탭을 숨겼습니다(삭제). 자료는 그대로 남아 있습니다.');
@@ -36029,6 +36178,21 @@ function applyCustomTabs() {
   Array.prototype.forEach.call(inner.querySelectorAll('.tab.tab-custom'), function (el) {
     if (el.parentNode) el.parentNode.removeChild(el);
   });
+  const oldRow = inner.querySelector('.ct-tabs-row');
+  if (oldRow && oldRow.parentNode) oldRow.parentNode.removeChild(oldRow);
+  /* 교사모드 — 핵심 4탭 아래 '전체 폭 슬림 바' 한 줄(.ct-tabs-row)에 담는다 (2026-12-23 흥국 님 "교사모드 는 이렇게")
+     · 1개면 100% 전체 폭 · 2개면 50/50 · 3개 이상이면 줄바꿈 칩 줄 · 관리자모드에서는 기존처럼 칩으로 나란히 */
+  const visibleCount = tabs.filter(function (t) { return customTabWorksInMode(t, admin); }).length;
+  let host = inner;
+  let ctRow = null;
+  if (!admin && visibleCount > 0) {
+    ctRow = document.createElement('div');
+    ctRow.className = 'ct-tabs-row';
+    ctRow.id = 'custom-tabs-row';
+    ctRow.setAttribute('data-ct-count', visibleCount === 1 ? '1' : (visibleCount === 2 ? '2' : 'many'));
+    inner.appendChild(ctRow);
+    host = ctRow;
+  }
   tabs.forEach(function (t) {
     const el = document.createElement(t.url ? 'a' : 'button');
     el.className = 'tab tab-custom';
@@ -36049,10 +36213,12 @@ function applyCustomTabs() {
     ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = t.icon;
     const lb = document.createElement('span');
     lb.className = 'ct-lb'; lb.textContent = t.label;
-    el.appendChild(ic); el.appendChild(lb);
+    const go = document.createElement('span');
+    go.className = 'ct-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '›';
+    el.appendChild(ic); el.appendChild(lb); el.appendChild(go);
     if (!customTabWorksInMode(t, admin)) el.classList.add('ct-hidden');
     el.classList.remove('grp-hidden');
-    inner.appendChild(el);
+    host.appendChild(el);
   });
 }
 /* 안내 내용만 있는 탭을 눌렀을 때 — 보기 좋은 안내 모달(textContent 로만 넣어 HTML 로 해석하지 않는다) */
@@ -37539,7 +37705,7 @@ function renderChatShortcuts() {
   const cl = document.getElementById('chat-link-cafe-label');
   if (cl) cl.textContent = chatShortcutCafeLabel();
   const life = document.getElementById('chat-link-life');
-  if (life) life.setAttribute('href', 'https://share.google/Lq63RUwit9Qzhp1ST');
+  if (life) life.setAttribute('href', lifeUrlOf());
   /* ⛪ 교회 홈페이지 — 늘 https://www.bedel.or.kr/ 새 창 (2026-12-21 흥국 님 요청) */
   const home = document.getElementById('chat-link-home');
   if (home) home.setAttribute('href', 'https://www.bedel.or.kr/');
@@ -37564,6 +37730,42 @@ function normalizeQuickLinkUrl(raw) {
     if (!u.hostname || u.hostname.indexOf('.') === -1) return '';
     return s;
   } catch (e) { return ''; }
+}
+/* ==========================================================================
+   📖 생명의 삶(QT) 주소 — ⚙️ 링크 수정 4번째 칸 (2026-12-23 흥국 님 요청)
+   · 저장값 appState.lifeUrl · 기본값 LIFE_URL_DEFAULT
+   · http:// · https:// 주소만 허용(javascript: 등 위험 스킴 차단)
+   · 저장하면 #teacher-life-bar · #admin-life-tab · #btn-life-link · #pq-life · #aq-life · #chat-link-life
+     모든 생명의 삶 링크의 href 가 바로 바뀌고, Firebase 실시간 공유로 다른 선생님 화면에도 반영된다.
+   ========================================================================== */
+const LIFE_URL_DEFAULT = 'https://share.google/Lq63RUwit9Qzhp1ST';
+function normalizeLifeUrl(raw) {
+  return normalizeQuickLinkUrl(raw);
+}
+function lifeUrlOf() {
+  try {
+    const u = normalizeLifeUrl(appState && appState.lifeUrl);
+    if (u) return u;
+  } catch (e) { /* 기본 주소 */ }
+  return LIFE_URL_DEFAULT;
+}
+function applyLifeLinks() {
+  const url = lifeUrlOf();
+  ['teacher-life-bar', 'admin-life-tab', 'btn-life-link', 'pq-life', 'aq-life', 'chat-link-life'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute('href', url);
+  });
+}
+function qlLifeInputToRaw(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return { ok: true, value: '' };
+  let cand = s;
+  if (!/^https?:\/\//i.test(cand)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(cand)) return { ok: false, value: '' };
+    cand = 'https://' + cand.replace(/^\/+/, '');
+  }
+  const u = normalizeLifeUrl(cand);
+  return u ? { ok: true, value: u } : { ok: false, value: '' };
 }
 function normalizeKakaoRoomUrl(raw) {
   const s = String(raw == null ? '' : raw).trim();
@@ -37631,6 +37833,11 @@ const QUICK_LINK_KINDS = {
     toRaw: qlKakaoInputToRaw,
     savedRaw: function () { return kakaoRoomUrl(); },
     savedUrl: function () { return kakaoRoomUrl(); },
+    previewUrl: function (v) { return v; } },
+  life: { input: 'ql-life-input', label: '생명의 삶(QT) 주소', example: 'https://share.google/...',
+    toRaw: qlLifeInputToRaw,
+    savedRaw: function () { return lifeUrlOf(); },
+    savedUrl: function () { return lifeUrlOf(); },
     previewUrl: function (v) { return v; } }
 };
 function setQuickLinksMsg(text, ok) {
@@ -37704,6 +37911,7 @@ function applyQuickLinkValue(kind, value) {
     appState.kakaoRoomUrl = normalizeKakaoRoomUrl(value);
     try { if (appState.kakaoRoomUrl) localStorage.setItem(KAKAO_ROOM_KEY, appState.kakaoRoomUrl); else localStorage.removeItem(KAKAO_ROOM_KEY); } catch (e) { /* 무시 */ }
   }
+  else if (kind === 'life') appState.lifeUrl = normalizeLifeUrl(value);
 }
 function afterQuickLinkSaved(kind, value) {
   applyQuickLinkButtons();
@@ -37745,10 +37953,10 @@ function saveAllQuickLinks() {
   applyQuickLinkButtons();
   try { if (typeof renderMediaPane === 'function') renderMediaPane(); } catch (e) { /* 무시 */ }
   try { renderChatShortcuts(); } catch (e) { /* 무시 */ }
-  showToast('📎 인스타·네이버 카페·카카오톡 주소를 저장했습니다. 모든 선생님 화면에 바로 반영됩니다.');
+  showToast('📎 인스타·네이버 카페·카카오톡·생명의 삶(QT) 주소를 저장했습니다. 모든 선생님 화면에 바로 반영됩니다.');
   return true;
 }
-/* 한번에 보기의 세 버튼 + 교사방 바로가기(카톡방 포함) href 를 지금 주소로 맞춘다 */
+/* 한번에 보기의 버튼 + 교사방 바로가기(카톡방 포함) + 생명의 삶(QT) 링크 href 를 지금 주소로 맞춘다 */
 function applyQuickLinkButtons() {
   const instaHref = instaOpenHref();
   const cafeHref = cafeOpenHref();
@@ -37759,6 +37967,7 @@ function applyQuickLinkButtons() {
   const ci = document.getElementById('chat-link-insta'); if (ci) ci.setAttribute('href', instaHref);
   const cc = document.getElementById('chat-link-cafe'); if (cc) cc.setAttribute('href', cafeHref);
   const ck = document.getElementById('chat-link-kakao'); if (ck) ck.setAttribute('href', kakaoHref);
+  try { applyLifeLinks(); } catch (e) { /* 무시 */ }
 }
 
 function renderChatTab() {
@@ -39256,7 +39465,7 @@ var BethelSync = (function () {
   var OBJECT_FIELDS = ['attendance', 'teacherAttendance', 'reportNotes', 'security', 'budgets', 'budgetPlans', 'carryovers', 'talentBalances'];
   /* 값이 없을 수 있는 칸 — 서버에 없으면 null 로 두어 빈 값을 올리지 않는다 */
   var NULLABLE_OBJECT_FIELDS = ['notice'];
-  var STRING_FIELDS = ['lastTeacherName', 'deptName', 'instaProfile', 'cafeUrl', 'kakaoRoomUrl'];
+  var STRING_FIELDS = ['lastTeacherName', 'deptName', 'instaProfile', 'cafeUrl', 'kakaoRoomUrl', 'lifeUrl'];
 
   var clientId = '';
   var seq = 0;
@@ -39642,6 +39851,7 @@ var BethelSync = (function () {
       instaProfile: normalizeInstaProfile(remote.instaProfile),
       cafeUrl: normalizeCafeUrl(remote.cafeUrl),
       kakaoRoomUrl: (typeof normalizeKakaoRoomUrl === 'function') ? normalizeKakaoRoomUrl(remote.kakaoRoomUrl) : (typeof remote.kakaoRoomUrl === 'string' ? remote.kakaoRoomUrl : ''),
+      lifeUrl: (typeof normalizeLifeUrl === 'function') ? normalizeLifeUrl(remote.lifeUrl) : (typeof remote.lifeUrl === 'string' ? remote.lifeUrl : ''),
       prayerRequests: normalizePrayerRequests(remote.prayerRequests),
       lastTeacherName: typeof remote.lastTeacherName === 'string' ? remote.lastTeacherName : '',
       security: normalizeSecurity(remote.security),
