@@ -10307,6 +10307,7 @@ const SETTINGS_TAB_ITEMS = [
   { key: 'students', group: 'teacher', ic: '🧑', name: '신상·심방', desc: '항상 보임 · 교사모드 탭 · 학생 개인신상 카드', locked: true },
   { key: 'talent', group: 'teacher', ic: '🪙', name: '달란트', desc: '교사모드 탭 · 🪙 달란트 지급·사용·현황' },
   { key: 'pastor', group: 'teacher', ic: '⛪', name: '한번에 보기', desc: '교사모드 탭 · ⛪ 한눈에 묶음 안 작은 탭과 함께 바뀜' },
+  { key: 'attchat', group: 'teacher', ic: '💬', name: '전체 교사 방', desc: '출석 화면 위 💬 전체 교사 방 (대화 열기) 바 표시' },
   { key: 'grp:overview', group: 'admin', ic: '⛪', name: '한눈에', desc: '관리자모드 큰 묶음 · 빠른 실행·생일' },
   { key: 'grp:attend', group: 'admin', ic: '📋', name: '출석·명단', desc: '관리자모드 큰 묶음 · 출석·심방·신상·문자·임원' },
   { key: 'grp:finance', group: 'admin', ic: '💛', name: '재정·보고', desc: '관리자모드 큰 묶음 · 헌금·회계·총무 보고서' },
@@ -35615,6 +35616,7 @@ function applySettingsHiddenTabs() {
   try { applyCustomTabs(); } catch (e) { /* 무시 */ }
   try { enforceVisibleCurrentTab(); } catch (e) { /* 무시 */ }
   try { applyAdminGroup(); } catch (e) { /* 무시 */ }
+  try { renderAttPastorComments(); } catch (e) { /* 무시 */ }
   try { syncMastheadHeight(); } catch (e) { /* 무시 */ }
   try { renderSettingsTabPanel(); } catch (e) { /* 무시 */ }
 }
@@ -37339,6 +37341,8 @@ function attChatUnreadCount(room) {
 function renderAttPastorComments() {
   const box = document.getElementById('att-pastor-comments');
   if (!box) return;
+  /* 💬 전체 교사 방 (대화 열기) 바 — [탭 등록·복원]에서 꺼 두면 숨긴다(자료는 그대로) */
+  if (isSettingsTabHidden('attchat')) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.classList.remove('hidden');
   const rooms = attChatRooms();
   if (!rooms.some(function (r) { return r.id === attChatRoom; })) attChatRoom = rooms[0].id;
